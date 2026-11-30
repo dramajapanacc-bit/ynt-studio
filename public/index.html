@@ -1,22 +1,1626 @@
 <!doctype html>
-<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d1d"><title>YNT Horse Racing LIVE</title>
+<html lang="my">
+<head>
+<!-- Final video keeps original footage clean. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YNT Recap Tool</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Pacifico&family=Padauk:wght@400;700&family=Permanent+Marker&family=Noto+Serif+Myanmar:wght@600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#080d1c;--panel:#111a30;--line:#293956;--gold:#ffc857;--cyan:#54d9ff;--muted:#a8b7d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263b6b 0,transparent 55%),var(--bg);color:#f7f9ff;font:15px/1.55 system-ui,'Noto Sans Myanmar',sans-serif;padding:18px}.wrap{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--gold)}a{color:#a9dfff;text-decoration:none}.hero{text-align:center;padding:22px 10px 16px}.hero h1{font-size:clamp(30px,6vw,54px);margin:4px 0;color:var(--gold);text-shadow:0 5px 25px #ffae3844}.hero p{color:var(--muted);margin:0}.panel{background:linear-gradient(145deg,#16213a,#0e172a);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 18px 50px #0005}.track-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;color:var(--muted);font-size:13px}.track{border-radius:15px;overflow:hidden;border:2px solid #b78a39;background:#68452f;position:relative}.lane{height:76px;position:relative;border-bottom:2px dashed #ffffff55;background:repeating-linear-gradient(0deg,#755039 0 36px,#68452f 36px 72px)}.lane:last-child{border:0}.lane:after{content:'';position:absolute;right:54px;top:0;height:100%;width:5px;background:repeating-linear-gradient(to bottom,#fff 0 9px,#111 9px 18px);opacity:.9}.horse{position:absolute;left:8px;top:8px;font-size:45px;filter:drop-shadow(0 5px 2px #0008);z-index:2;transform:scaleX(-1);transition:left .16s linear}.lane-info{position:absolute;left:8px;top:2px;font-size:10px;color:#fff9;z-index:3}.finish{position:absolute;right:8px;top:4px;font-size:10px;color:#fff;background:#151a2a99;padding:2px 5px;border-radius:5px;z-index:4}.results{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.result{background:#0b1426;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px}.result b{display:block;font-size:19px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.box{background:#0b1426;border:1px solid var(--line);border-radius:15px;padding:14px}.box h3{margin:0 0 9px;font-size:15px}.buttons{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 14px;font-weight:800;color:#111827;background:var(--gold);cursor:pointer}button.secondary{background:#263957;color:#f4f7ff;border:1px solid #405579}button.gift{background:#173c52;color:#e7faff;border:1px solid #32708c}button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:12px;padding:12px;border-radius:12px;background:#0b1426;color:#c9d7ee;text-align:center}.winner{color:var(--gold);font-weight:900}.note{font-size:12px;color:var(--muted);margin:12px 2px 0}.meter{height:5px;background:#26334a;border-radius:5px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#39c6f5,#ffc857);width:0%}@media(max-width:650px){body{padding:10px}.controls{grid-template-columns:1fr}.lane{height:66px}.horse{font-size:40px}.results{gap:4px}.result{padding:6px 2px;font-size:10px}}
-</style></head><body><div class="wrap">
-<div class="top"><div class="brand">YNT <span>STUDIO</span> · HORSE LIVE</div></div>
-<header class="hero"><h1>🐎 HORSE RACING LIVE</h1><p>Gift ပေးပြီး ကိုယ်ကြိုက်တဲ့မြင်းကို အားဖြည့်ပါ!</p></header>
-<section class="panel"><div class="track-head"><b>🏁 RACE TRACK · 5 HORSES</b><span id="raceState">READY</span></div><div class="track" id="track"></div><div class="results" id="results"></div><div class="status" id="status">ပြိုင်ပွဲစဖို့ START RACE ကိုနှိပ်ပါ။</div></section>
-<div class="controls"><section class="box"><h3>🏁 ပြိုင်ပွဲထိန်းချုပ်ရန်</h3><div class="buttons"><button id="start">▶ START RACE</button><button class="secondary" id="reset">↻ RESET</button></div><p class="note">မြင်းတစ်ကောင် ပန်းဝင်တာနဲ့ ပြိုင်ပွဲပြီးဆုံးပါမယ်။</p></section>
-<section class="box"><h3>🎁 Gift စမ်းသပ်ရန်</h3><div class="buttons" id="giftButtons"></div><p class="note">ဒီခလုတ်တွေက Demo အတွက်ပါ။ TikTok LIVE Gift အစစ် မချိတ်ရသေးပါ။</p></section></div>
-<p class="note">YNT Studio Horse Racing Demo · TikTok Gift ချိတ်ဆက်မှုအတွက် LIVE connector/backend ကို နောက်အဆင့်တွင် သီးခြားချိတ်ဆက်ရန် လိုအပ်ပါသည်။</p>
-</div><script>
-const horses=[{name:'FIRE',emoji:'🐎',color:'#ff6b6b'},{name:'THUNDER',emoji:'🐴',color:'#ffd166'},{name:'SHADOW',emoji:'🐎',color:'#a78bfa'},{name:'SILVER',emoji:'🦄',color:'#8be9fd'},{name:'GOLD',emoji:'🐎',color:'#f4c95d'}];let progress=[],running=false,finished=false,timer=null;const track=document.getElementById('track'),results=document.getElementById('results'),status=document.getElementById('status'),raceState=document.getElementById('raceState');
-function render(){track.innerHTML='';results.innerHTML='';horses.forEach((h,i)=>{let lane=document.createElement('div');lane.className='lane';lane.innerHTML=`<span class="lane-info">${i+1} · ${h.name}</span><span class="finish">FINISH</span><span class="horse" id="horse${i}" style="left:8px">${h.emoji}</span>`;track.append(lane);let r=document.createElement('div');r.className='result';r.innerHTML=`<b style="color:${h.color}">${h.emoji}</b>${h.name}<div class="meter"><i id="meter${i}"></i></div>`;results.append(r)})}
-function setStatus(t){status.textContent=t}function update(){progress.forEach((p,i)=>{let el=document.getElementById('horse'+i);el.style.left=`calc(${Math.min(p,100)}% - 50px)`;document.getElementById('meter'+i).style.width=Math.min(p,100)+'%'})}
-function stop(w){running=false;finished=true;clearInterval(timer);raceState.textContent='FINISHED';document.getElementById('start').disabled=false;setStatus('🏆 WINNER — '+horses[w].name+' '+horses[w].emoji+' အနိုင်ရရှိပါတယ်!')}
-function tick(){if(!running)return;progress=progress.map(p=>Math.min(100,p+(.35+Math.random()*1.5)));update();let w=progress.findIndex(p=>p>=100);if(w>=0)stop(w)}
-function start(){if(running)return;if(finished)reset();running=true;raceState.textContent='RACING…';document.getElementById('start').disabled=true;setStatus('ပြိုင်ပွဲစတင်ပါပြီ။ Gift ပေးပြီး မြင်းကို အားဖြည့်ပါ!');timer=setInterval(tick,100)}
-function reset(){clearInterval(timer);running=false;finished=false;progress=horses.map(()=>0);update();raceState.textContent='READY';document.getElementById('start').disabled=false;setStatus('ပြိုင်ပွဲအသစ်အတွက် အသင့်ဖြစ်ပါပြီ။')}
-function boost(i,amount,label){if(!running){setStatus('အရင်ဆုံး START RACE ကိုနှိပ်ပါ။');return}progress[i]=Math.min(100,progress[i]+amount);update();setStatus('🎁 '+label+' — '+horses[i].name+' မြင်း အားတက်သွားပါပြီ!');if(progress[i]>=100)stop(i)}
-document.getElementById('start').onclick=start;document.getElementById('reset').onclick=reset;const gb=document.getElementById('giftButtons');horses.forEach((h,i)=>{let b=document.createElement('button');b.className='gift';b.textContent=h.emoji+' '+h.name;b.onclick=()=>boost(i,8,'Gift');gb.append(b)});let all=document.createElement('button');all.className='secondary';all.textContent='⚡ SUPER GIFT';all.onclick=()=>{if(!running){setStatus('အရင်ဆုံး START RACE ကိုနှိပ်ပါ။');return}let i=progress.indexOf(Math.min(...progress));boost(i,22,'SUPER GIFT')};gb.append(all);render();reset();
-</script></body></html>
+/* ===== palettes (accent + tinted dark surfaces) ===== */
+:root,:root[data-pal="violet"]{--bg:#01031a;--side:#0a0c22;--c1:#171a44;--c2:#11143a;--in:#0c1237;--line:#2c3376;--a1:#8b08f2;--a2:#5550f9;--a3:#d62bc4;--on:#fff;--ring:#9aa6ff;--grad:linear-gradient(135deg,#8b08f2,#5550f9);--gen:linear-gradient(90deg,#fb8a64,#d62bc4 26%,#8302f8 50%,#3502fc 78%,#1e6bfb);--title:linear-gradient(180deg,#fff7b0,#fbbf24 55%,#f97316);--ban1:#8302f8;--ban2:#1d3fd8;--ban3:#d62bc4}
+:root[data-pal="aurora"]{--bg:#010f12;--side:#041519;--c1:#0c2a30;--c2:#08202a;--in:#071b21;--line:#1d5560;--a1:#06b6d4;--a2:#10b981;--a3:#a3e635;--on:#02181a;--ring:#67e8f9;--grad:linear-gradient(135deg,#06b6d4,#10b981);--gen:linear-gradient(90deg,#22d3ee,#10b981 50%,#a3e635);--title:linear-gradient(180deg,#f0fdff,#67e8f9 50%,#10b981);--ban1:#0891b2;--ban2:#047857;--ban3:#65a30d}
+:root[data-pal="sunset"]{--bg:#0d0507;--side:#160a0d;--c1:#2c1319;--c2:#220f14;--in:#1a0b10;--line:#5e2c38;--a1:#f97316;--a2:#ec4899;--a3:#a855f7;--on:#fff;--ring:#fdba74;--grad:linear-gradient(135deg,#f97316,#ec4899);--gen:linear-gradient(90deg,#fbbf24,#f97316 30%,#ec4899 65%,#a855f7);--title:linear-gradient(180deg,#fff4cf,#fdba74 50%,#fb7185);--ban1:#ea580c;--ban2:#be185d;--ban3:#7e22ce}
+:root[data-pal="gold"]{--bg:#09090b;--side:#0d0d10;--c1:#1c1c20;--c2:#131316;--in:#101013;--line:#4a3c1a;--a1:#d4af37;--a2:#f3d98b;--a3:#b8892b;--on:#1a1205;--ring:#f3d98b;--grad:linear-gradient(135deg,#b8892b,#f3d98b 50%,#d4af37);--gen:linear-gradient(90deg,#b8892b,#f3d98b 45%,#d4af37 70%,#f3d98b);--title:linear-gradient(180deg,#fff3c4,#f3d98b 45%,#c9972b);--ban1:#8a6a1f;--ban2:#5b3a14;--ban3:#8c4a3a}
+:root[data-pal="ice"]{--bg:#02081a;--side:#060f26;--c1:#102046;--c2:#0b1738;--in:#081232;--line:#26407f;--a1:#38bdf8;--a2:#6366f1;--a3:#a78bfa;--on:#fff;--ring:#7dd3fc;--grad:linear-gradient(135deg,#0ea5e9,#6366f1);--gen:linear-gradient(90deg,#38bdf8,#6366f1 55%,#a78bfa);--title:linear-gradient(180deg,#ffffff,#bae6fd 50%,#818cf8);--ban1:#0369a1;--ban2:#4338ca;--ban3:#7c3aed}
+:root[data-pal="crimson"]{--bg:#0a0405;--side:#130708;--c1:#291113;--c2:#1e0c0e;--in:#17090b;--line:#5d2129;--a1:#ef4444;--a2:#f43f5e;--a3:#fb923c;--on:#fff;--ring:#fda4af;--grad:linear-gradient(135deg,#ef4444,#e11d48);--gen:linear-gradient(90deg,#fb923c,#ef4444 40%,#e11d48 75%,#9f1239);--title:linear-gradient(180deg,#ffffff,#fecaca 40%,#fb7185);--ban1:#b91c1c;--ban2:#9f1239;--ban3:#c2410c}
+/* surfaces shared */
+:root{--text:#f4f5ff;--muted:#a5adcf;--ok:#22c55e;--err:#fb7185;--gold:#fbbf24;--glow:color-mix(in srgb,var(--a1) 38%,transparent);--soft:color-mix(in srgb,var(--a1) 20%,transparent);--shadow:#0009}
+:root[data-theme="light"]{--bg:#f3f4fb;--side:#ffffff;--c1:#ffffff;--c2:#f7f8fe;--in:#eef0fa;--line:#d5daf0;--text:#14183a;--muted:#5f6894;--shadow:#4a55a01f;--ring:var(--a1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font:400 14px/1.7 "Plus Jakarta Sans","Noto Sans Myanmar",system-ui,sans-serif;background:radial-gradient(70% 50% at 90% -10%,var(--soft),transparent 70%),radial-gradient(50% 40% at 0% 100%,color-mix(in srgb,var(--a2) 12%,transparent),transparent 70%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.i{width:1.15em;height:1.15em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.i.f{fill:currentColor;stroke:none}
+
+/* ===== sidebar ===== */
+.side{position:fixed;inset:0 auto 0 0;width:236px;z-index:30;display:flex;flex-direction:column;padding:24px 14px 16px;background:var(--side);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 26px}
+.logoMark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--on);background:var(--grad);box-shadow:0 10px 26px var(--glow),inset 0 1px 0 #ffffff55}
+.logoMark .i{width:24px;height:24px}
+.brand b{display:block;font-size:20px;font-style:italic;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.brand b i{font-style:italic;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;transition:.2s}
+.nav a .i{width:20px;height:20px}
+.nav a:hover{color:var(--text);background:var(--soft)}
+.nav a.on{color:var(--text);background:linear-gradient(90deg,var(--soft),transparent)}
+.nav a.on:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 14px var(--glow)}
+.nav a.on .i{color:var(--ring)}
+.sideFoot{margin-top:auto;padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--soft),transparent)}
+.sideFoot b{display:block;font-size:14px;font-weight:800;letter-spacing:.04em}
+.sideFoot small{font-size:11px;color:var(--muted)}
+
+/* ===== main ===== */
+.main{margin-left:236px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:11px 22px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mini-brand{display:none;font-weight:800;font-style:italic;font-size:18px}
+.mini-brand i{font-style:italic;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr{margin-left:auto;display:flex;gap:12px;align-items:center}
+.pal{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--c2)}
+.pal span{font-size:11px;font-weight:700;color:var(--muted);margin-right:2px}
+.pal button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:var(--g);cursor:pointer;padding:0;transition:.2s;box-shadow:0 0 0 1px #ffffff22 inset}
+.pal button:hover{transform:scale(1.15)}
+.pal button.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 14px var(--glow)}
+.pill{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:var(--text);cursor:pointer}
+.pill:hover{border-color:var(--ring)}
+.pill .sun{display:none}.pill[data-t="light"] .sun{display:block}.pill[data-t="light"] .moon{display:none}
+.content{width:100%;max-width:1480px;margin:0 auto;padding:18px}
+
+/* ===== banner ===== */
+.banner{position:relative;overflow:hidden;min-height:230px;border-radius:24px;display:flex;align-items:center;padding:26px 34px;color:#fff;background:radial-gradient(55% 130% at 88% 10%,var(--ban1) 0,transparent 62%),radial-gradient(50% 120% at 4% 100%,var(--ban2) 0,transparent 66%),radial-gradient(45% 100% at 52% 125%,var(--ban3) 0,transparent 70%),#07071a;border:1px solid color-mix(in srgb,var(--a1) 45%,transparent);box-shadow:0 24px 70px var(--shadow),0 0 60px var(--soft)}
+.banner:before,.banner:after{content:"";position:absolute;left:0;right:0;height:9px;opacity:.28;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 30px);-webkit-mask:linear-gradient(#000,#000);}
+.banner:before{top:8px}.banner:after{bottom:8px}
+.banner svg.art{position:absolute;right:0;top:0;height:100%;width:62%;pointer-events:none}
+.bt{position:relative;z-index:2;max-width:640px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.08em;background:#ffffff18;border:1px solid #ffffff33;backdrop-filter:blur(6px)}
+.bt h1{margin:12px 0 0;font-size:clamp(44px,6vw,84px);line-height:1;font-style:italic;font-weight:800;letter-spacing:-.045em;text-shadow:0 4px 0 #0006,0 12px 34px #0008}
+.bt h1 b{text-shadow:none;font-style:italic;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #00000066)}
+.bt p{margin:12px 0 0;font-size:clamp(14px,1.7vw,20px);font-weight:800;line-height:1.6;text-shadow:0 2px 10px #000a}
+.bt small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:#ffffffcc;max-width:520px}
+
+/* feature strip */
+.strip{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.strip span{display:inline-flex;align-items:center;gap:9px;padding:8px 15px 8px 9px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(180deg,var(--c1),var(--c2));font-size:12.5px;font-weight:700}
+.strip span:before{content:"";width:20px;height:20px;border-radius:50%;background:var(--grad) center/12px no-repeat;box-shadow:0 0 12px var(--glow)}
+.strip span{--ck:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>")}
+.strip span:before{background-image:var(--ck),var(--grad);background-repeat:no-repeat;background-position:center;background-size:12px,auto}
+
+/* ===== grid + cards ===== */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.c4{grid-column:span 4}.c8{grid-column:span 8}.c7{grid-column:span 7}.c5{grid-column:span 5}
+.c4,.c8{align-self:stretch}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{position:relative;padding:20px;border-radius:20px;background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--line);box-shadow:0 18px 50px var(--shadow),inset 0 1px 0 #ffffff14;min-width:0;transition:border-color .25s,box-shadow .25s}
+.card:before{content:"";position:absolute;left:20px;right:20px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--a1),transparent);opacity:.7}
+.card:hover{border-color:color-mix(in srgb,var(--a1) 55%,var(--line));box-shadow:0 18px 50px var(--shadow),0 0 34px var(--soft)}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.num{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--on);background:var(--grad);box-shadow:0 8px 22px var(--glow),inset 0 1px 0 #ffffff55}
+.num .i{width:22px;height:22px}
+.head h2{margin:0;font-size:17px;font-weight:800;line-height:1.35}
+.head p{margin:1px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+/* upload */
+#upload{display:flex;flex-direction:column}
+.drop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:230px;padding:24px 16px;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--a1) 55%,var(--line));background:radial-gradient(70% 70% at 50% 0,var(--soft),transparent),var(--in);transition:.25s}
+.drop:hover,.drop.drag{border-color:var(--ring);transform:translateY(-2px);box-shadow:0 14px 36px var(--soft)}
+.dropIcon{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:var(--on);background:var(--grad);box-shadow:0 12px 30px var(--glow),inset 0 1px 0 #ffffff55;animation:bob 3.2s ease-in-out infinite}
+.dropIcon .i{width:32px;height:32px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.drop strong{display:block;margin-top:14px;font-size:15px}
+.drop small{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.choose{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:800;color:var(--on);background:var(--grad);box-shadow:0 8px 22px var(--glow)}
+.fileInfo{display:none;margin-top:12px;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok);word-break:break-all}
+.preview{display:none;width:100%;max-height:220px;object-fit:contain;background:#000;border-radius:12px;margin-top:12px;border:1px solid var(--line)}
+
+/* forms */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.row label,.fl{display:block;margin:0 0 6px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.selectBox{width:100%;padding:11px 36px 11px 13px;border-radius:12px;border:1px solid var(--line);color:var(--text);font:600 13px "Plus Jakarta Sans","Noto Sans Myanmar";outline:none;appearance:none;-webkit-appearance:none;background:var(--in) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' fill='none' stroke='%239aa6ff' stroke-width='2.5'/></svg>") no-repeat right 13px center}
+.selectBox:focus{border-color:var(--ring)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+.chip{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:13px;border:1px solid var(--line);background:var(--in);color:var(--text);font:700 12.5px/1.3 "Plus Jakarta Sans","Noto Sans Myanmar";text-align:left;cursor:pointer;transition:.2s}
+.chip em{font-style:normal;font-size:21px;filter:saturate(1.1)}
+.chip:hover{border-color:var(--ring);transform:translateY(-1px)}
+.chip.on{border-color:var(--a1);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 32%,transparent),color-mix(in srgb,var(--a2) 14%,transparent));box-shadow:0 0 0 1px var(--a1),0 0 22px var(--soft)}
+.voices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.vc{position:relative;display:block}
+.vc input{position:absolute;opacity:0}
+.vc label{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:16px 8px 12px;height:100%;border-radius:16px;border:1px solid var(--line);background:var(--in);cursor:pointer;text-align:center;line-height:1.3;color:var(--text);transition:.2s}
+.vc label:hover{border-color:var(--ring);transform:translateY(-2px)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:800;color:#fff;box-shadow:0 6px 16px #0006,inset 0 1px 0 #ffffff55}
+.av.f{background:linear-gradient(135deg,#f9a8d4,#a855f7)}.av.m{background:linear-gradient(135deg,#67e8f9,#3b82f6)}
+.vt b{display:block;font-size:13px}.vt span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.eq s{width:3px;height:40%;border-radius:2px;background:var(--ring);animation:eq .8s ease-in-out infinite}
+.eq s:nth-child(2){animation-delay:-.3s}.eq s:nth-child(3){animation-delay:-.6s}
+@keyframes eq{50%{height:100%}}
+.vc.playing .eq{display:flex}
+.vc input:checked+label{border-color:var(--a1);background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 30%,transparent),color-mix(in srgb,var(--a2) 10%,transparent));box-shadow:0 0 0 1px var(--a1),0 12px 30px var(--soft)}
+.vc input:focus-visible+label{outline:3px solid var(--ring);outline-offset:2px}
+.play{position:absolute;top:7px;right:7px;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:var(--grad);color:var(--on);cursor:pointer;font-size:9px;line-height:26px;text-align:center;box-shadow:0 4px 12px var(--glow);transition:.2s}
+.play:hover{transform:scale(1.15)}
+.play:disabled{opacity:.6;cursor:wait}
+.vmsg{min-height:16px;margin:8px 0 0;font-size:12px;color:var(--err)}
+.hint{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+
+/* customize */
+.stageWrap{display:none;margin-bottom:10px}
+.stage{position:relative;margin:0 auto;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.boxLayer{position:absolute;inset:0;pointer-events:none}
+.bx{position:absolute;pointer-events:auto;touch-action:none;cursor:move;border:2px dashed var(--ok);border-radius:6px;background:#06091840;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bx.sel{border-style:solid;box-shadow:0 0 0 2px #34d39966}
+.bx b{position:absolute;left:0;top:0;padding:0 7px;border-radius:0 0 8px 0;font-size:11px;line-height:18px;background:var(--ok);color:#042a26}
+.bx .rs{position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:10px 0 4px 0;background:var(--ok);touch-action:none;cursor:nwse-resize}
+.bx .rs:after{content:"";position:absolute;right:6px;bottom:6px;width:10px;height:10px;border-right:3px solid #042a26;border-bottom:3px solid #042a26}
+.seek{width:100%;margin:12px 0 0;accent-color:var(--a1)}
+.opt{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sw{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:0 0 50px;height:28px;border-radius:14px;position:relative;background:var(--in);border:1px solid var(--line);transition:background .2s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .2s}
+.sw input:checked+i{background:var(--grad);border-color:transparent;box-shadow:0 0 16px var(--glow)}
+.sw input:checked+i:after{transform:translateX(22px)}
+.sw input:focus-visible+i{outline:3px solid var(--ring);outline-offset:2px}
+.subbox{transition:opacity .2s}.subbox.off{opacity:.4;pointer-events:none}
+.lab{display:flex;justify-content:space-between;margin:12px 0 6px;font-size:12px;font-weight:700;color:var(--muted)}
+.lab span:last-child{color:var(--text)}
+.rng{width:100%;accent-color:var(--a1);margin:0}
+.cols{display:flex;gap:12px;flex-wrap:wrap}
+.sc{position:relative;display:block;width:44px;height:44px}
+.sc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sc b{display:block;width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid var(--line);transition:.2s}
+.sc input:checked+b{border-color:#fff;box-shadow:0 0 0 2px var(--a1),0 0 16px var(--glow)}
+.sc input:focus-visible+b{outline:3px solid var(--ring);outline-offset:2px}
+.seg{display:flex;gap:8px}
+.seg label{position:relative;flex:1;display:block}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--in);font-size:13.5px;font-weight:700}
+.seg input:checked+span{border-color:transparent;color:var(--on);background:var(--grad);box-shadow:0 6px 18px var(--glow)}
+.seg input:focus-visible+span{outline:3px solid var(--ring);outline-offset:2px}
+.ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ratio .chip{justify-content:center;text-align:center;min-height:44px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:8px;padding:4px 6px 4px 14px;border-radius:12px;border:1px solid var(--line);background:var(--in);font-size:13.5px}
+.brow button{min-height:36px;padding:0 14px;border-radius:10px;border:0;background:#fb718522;color:var(--err);font:inherit;font-size:13px;cursor:pointer}
+.dashbtn{width:100%;min-height:46px;margin-top:10px;border-radius:12px;border:1.5px dashed var(--a1);background:transparent;color:var(--ring);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.dashbtn:hover:not(:disabled){background:var(--soft)}
+.dashbtn:disabled{opacity:.5;cursor:not-allowed}
+
+/* generate */
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font-size:12.5px;line-height:1.6}
+.chk input{flex:0 0 18px;width:18px;height:18px;margin-top:2px;accent-color:var(--a1)}
+.generate{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:19px;border:0;border-radius:16px;color:#fff;font:800 17px "Plus Jakarta Sans","Noto Sans Myanmar";cursor:pointer;background:var(--gen);box-shadow:0 14px 40px var(--glow),0 0 0 1px #ffffff33 inset,0 1px 0 #ffffff66 inset;text-shadow:0 1px 8px #0005;transition:transform .15s,filter .2s}
+:root[data-pal="gold"] .generate,:root[data-pal="aurora"] .generate{color:var(--on);text-shadow:none}
+.generate:after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,#ffffff77,transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+.generate:hover{transform:translateY(-2px);filter:brightness(1.08)}.generate:active{transform:scale(.99)}
+.generate:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+.generate:disabled:after{display:none}
+.ghost{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 13.5px "Plus Jakarta Sans","Noto Sans Myanmar";cursor:pointer;transition:.2s}
+.ghost:hover{border-color:var(--ring);background:var(--soft)}
+.note{margin-top:14px;text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted)}
+
+/* progress / script / result */
+.progressCard,.scriptCard,.result{display:none}
+.progressTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progressTop strong{font-size:15px}
+.pct{font-size:32px;font-weight:800;line-height:1;background:var(--gen);-webkit-background-clip:text;background-clip:text;color:transparent}
+.barTrack{height:12px;margin:14px 0 22px;border-radius:99px;overflow:hidden;background:var(--in);border:1px solid var(--line)}
+.bar{position:relative;height:100%;width:0;border-radius:99px;background:var(--gen);box-shadow:0 0 20px var(--glow);transition:width .5s}
+.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff26 0 10px,transparent 10px 20px);background-size:28px 28px;animation:stripes 1s linear infinite}
+@keyframes stripes{to{background-position:28px 0}}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+.steps:before{content:"";position:absolute;left:10%;right:10%;top:19px;height:3px;border-radius:3px;background:var(--line)}
+.step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;transition:.3s}
+.step i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--c2);border:2px solid var(--line);transition:.3s}
+.step i .i{width:18px;height:18px}
+.step.active{color:var(--text)}
+.step.active i{border-color:var(--a1);color:var(--ring);box-shadow:0 0 0 5px var(--soft),0 0 26px var(--glow);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent,0 0 34px var(--glow)}}
+.step.done{color:var(--ok)}
+.step.done i{background:var(--ok);border-color:transparent;color:#032a14}
+.step.done i .i{display:none}
+.step.done i:before{content:"✓";font-size:17px;font-weight:800}
+.message{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.error{display:none;margin-top:12px;padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.65;white-space:pre-line;background:#fb718522;border:1px solid var(--err)}
+.scene{margin:0 0 12px}
+.sh{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:12px;color:var(--muted)}
+.sh b{color:var(--text)}
+.mini{margin-left:auto;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.mini:hover{border-color:var(--ring)}
+textarea{width:100%;min-height:78px;padding:10px 12px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;line-height:1.75;outline:none}
+textarea:focus{border-color:var(--ring)}
+.video{width:100%;max-height:480px;background:#000;border-radius:14px;border:1px solid var(--line);box-shadow:0 0 40px var(--soft)}
+.download{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px;border-radius:14px;text-decoration:none;color:var(--on);font-weight:800;background:var(--grad);box-shadow:0 10px 28px var(--glow)}
+.summary{margin-top:10px;font-size:12px;color:var(--muted)}
+
+
+.txt{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--text);font:600 13px "Plus Jakarta Sans","Noto Sans Myanmar";outline:none}
+.txt:focus{border-color:var(--ring)}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--in);color:var(--text);font:700 13px "Plus Jakarta Sans","Noto Sans Myanmar";cursor:pointer;text-decoration:none;transition:.2s}
+.btn2:hover{border-color:var(--ring);background:var(--soft)}
+.btn2.pri{border:0;color:var(--on);background:var(--grad);box-shadow:0 8px 22px var(--glow)}
+.btn2:disabled{opacity:.55;cursor:wait}
+.vmsg.ok{color:var(--ok)}
+/* srt */
+.srt{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.srtHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.srtHead b{font-size:14px}.srtHead span{font-size:11.5px;color:var(--muted)}
+.srt textarea{min-height:170px;font-size:12.5px;font-family:ui-monospace,"Noto Sans Myanmar",monospace;white-space:pre}
+.srtBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.noteBox{margin-top:16px;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-size:12.5px;line-height:1.7}
+.noteBox b{display:block;margin-bottom:2px}
+
+
+/* wide cards + tools */
+.c12{grid-column:span 12}
+.c6{grid-column:span 6}
+@media(max-width:1180px){.c12,.c6{grid-column:span 12}}
+.tools{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.tools{grid-template-columns:1fr}}
+.thumbCv{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000;box-shadow:0 0 40px var(--soft)}
+.thumbCv.tall{max-width:300px;margin:0 auto}
+.tcol .opt{margin-top:14px}.tcol .opt:first-child{margin-top:0}
+.tcol .chips{grid-template-columns:repeat(2,1fr);margin:0}
+.tcol .ratio{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tcol .chip{min-height:44px;justify-content:center;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.srtTool .drop{padding:22px 14px}
+.prog{height:8px;border-radius:99px;background:var(--in);overflow:hidden;border:1px solid var(--line);margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+
+/* thumbnail studio */
+#thumbCard .tStep{margin-bottom:20px}
+#thumbCard .tStep.inner{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--c2);margin-bottom:14px}
+#thumbCard .tHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+#thumbCard .tHead b{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800}
+#thumbCard .tn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--grad);color:var(--on);font-size:12px;font-weight:800}
+#thumbCard small{font-weight:600;color:var(--muted);font-size:11px}
+.pickGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.pickGrid{grid-template-columns:1fr}}
+.pickCard{position:relative;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--in);cursor:pointer;padding:0;color:var(--text);text-align:left;font:inherit;transition:.2s}
+.pickCard:hover{border-color:var(--ring);transform:translateY(-2px)}
+.pickCard.on{border-color:var(--a1);box-shadow:0 0 0 2px var(--a1),0 0 28px var(--glow)}
+.pickCard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.pickCard .pc{padding:9px 12px 11px}
+.pickCard .pc b{display:block;font-size:13.5px;font-weight:800;line-height:1.4}
+.pickCard .pc span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.pickCard .rank{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:99px;background:#000a;color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(4px)}
+.pickCard .no{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;background:var(--grad);color:var(--on);font-weight:800;font-size:14px;box-shadow:0 4px 14px var(--glow)}
+.pickCard.on .no{display:grid}
+.pickCard.skel{pointer-events:none}
+.pickCard.skel img{animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:.8}}
+.allWrap{margin-top:12px}
+.allWrap summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 0}
+.allGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:8px}
+.allGrid button{position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.allGrid button.on{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}
+.allGrid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.allGrid i{position:absolute;right:4px;top:4px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;display:none;place-items:center;background:var(--grad);color:var(--on);font:800 11px/20px "Plus Jakarta Sans";font-style:normal;text-align:center}
+.allGrid button.on i{display:block}
+#thumbCard .chips.lay{grid-template-columns:repeat(5,1fr);gap:6px}
+#thumbCard .chips.lay .chip{min-height:42px;padding:6px 4px;font-size:11.5px}
+#thumbCard .chip:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#thumbCard .chips.fonts,#thumbCard .chips.sty{grid-template-columns:repeat(2,1fr);gap:7px}
+#thumbCard .chips.moods{grid-template-columns:repeat(3,1fr);gap:7px}
+#thumbCard .chips.moods .chip{min-height:40px;padding:6px 4px;font-size:11.5px}
+#thumbCard .chips.fonts .chip{min-height:50px;flex-direction:column;align-items:flex-start;gap:0;line-height:1.35;padding:6px 10px}
+#thumbCard .chips.fonts .chip b{font-size:18px;font-weight:700}
+#thumbCard .chips.fonts .chip span{font:600 10.5px "Plus Jakarta Sans";color:var(--muted)}
+#thumbCard .chips.sty .chip{min-height:40px;padding:6px 8px;font-size:12px}
+.ratio.three{grid-template-columns:repeat(3,1fr)!important;gap:6px}
+.ratio.three .chip{padding:6px 2px;min-height:40px}
+.titleChips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.titleChips:empty{display:none}
+.titleChips button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--in);color:var(--text);font:700 12.5px/1.4 "Plus Jakarta Sans","Noto Sans Myanmar";cursor:pointer;transition:.2s;text-align:left}
+.titleChips button:hover{border-color:var(--ring)}
+.titleChips button.on{border-color:var(--a1);background:var(--soft);box-shadow:0 0 0 1px var(--a1)}
+.swatches{display:flex;flex-wrap:wrap;gap:9px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0;cursor:pointer;background:var(--g);box-shadow:0 0 0 1px #ffffff30 inset,0 3px 10px #0006;transition:.2s}
+.swatches button:hover{transform:scale(1.14)}
+.swatches button.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 14px var(--glow)}
+.colorRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.colorRow label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.colorRow input{width:100%;height:36px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--in);cursor:pointer}
+.verStrip{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px}
+.verStrip button{flex:0 0 auto;position:relative;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:pointer;color:#fff}
+.verStrip button.on{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1),0 0 16px var(--soft)}
+.verStrip canvas,.verStrip img{display:block;height:64px;width:auto}
+.verStrip span{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:#000b;font:700 10px/1.4 "Plus Jakarta Sans","Noto Sans Myanmar";text-align:center}
+.aiBox{border-color:color-mix(in srgb,var(--a1) 55%,var(--line))!important;background:linear-gradient(160deg,var(--soft),var(--c2))!important}
+.aiGo{background:var(--gen)!important;color:#fff!important;font-size:14.5px!important;min-height:50px!important}
+.aiGo:disabled{opacity:.55}
+.vmsg.err{color:var(--err);white-space:pre-line}
+@media(min-width:901px){#thumbCard .tools>div:first-child{position:sticky;top:72px}}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding:14px 24px;border-top:1px solid var(--line);background:var(--side);font-size:13px;font-weight:700}
+.foot span:last-child{font-style:italic;font-weight:800;background:var(--title);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== responsive ===== */
+@media(max-width:1180px){.c4,.c8,.c7,.c5{grid-column:span 12}.banner svg.art{opacity:.55}
+.voices{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+@media(max-width:900px){
+  .side{display:none}.main{margin-left:0}.mini-brand{display:block}
+  .pal span{display:none}
+}
+@media(max-width:560px){
+  .content{padding:12px}.topbar{padding:10px 12px;gap:8px}.tr{gap:8px}
+  .pal{gap:6px;padding:6px 8px}.pal button{width:20px;height:20px}
+  .banner{padding:22px 20px;min-height:200px;border-radius:20px}
+  .row{grid-template-columns:1fr}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .step{font-size:9.5px}.step i{width:34px;height:34px}.steps:before{top:17px}
+  .card{padding:16px}.foot{padding:12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18"/><path d="M12 20v-7m0 0l-2.5 2.5M12 13l2.5 2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+</defs></svg>
+
+<aside class="side" aria-label="Menu">
+  <div class="brand">
+    <span class="logoMark"><svg class="i"><use href="#i-film"/></svg></span>
+    <div><b>YNT <i>Recap</i></b><small>AI Story to Video</small></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#top" class="on"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="#upload"><svg class="i"><use href="#i-upload"/></svg>Upload</a>
+    <a href="#voiceCard"><svg class="i"><use href="#i-mic"/></svg>Voice &amp; Style</a>
+    <a href="#burnCard"><svg class="i"><use href="#i-sliders"/></svg>Customize</a>
+    <a href="#genCard"><svg class="i"><use href="#i-spark"/></svg>Generate</a>
+    <a href="#thumbCard"><svg class="i"><use href="#i-film"/></svg>Thumbnail</a>
+    <a href="#srtToolCard"><svg class="i"><use href="#i-text"/></svg>SRT Tool</a>
+  </nav>
+  <div class="sideFoot"><b>YNT STUDIO</b><small>Create · Recap · Share</small></div>
+</aside>
+
+<div class="main" id="top">
+<header class="topbar">
+  <span class="mini-brand">YNT <i>Recap</i></span>
+  <div class="tr">
+    <div class="pal" id="pal" role="radiogroup" aria-label="အရောင်ရွေးရန်"><span>Color</span>
+      <button type="button" data-p="violet" style="--g:linear-gradient(135deg,#8b08f2,#3b5bfb)" aria-label="Violet"></button>
+      <button type="button" data-p="aurora" style="--g:linear-gradient(135deg,#06b6d4,#a3e635)" aria-label="Aurora"></button>
+      <button type="button" data-p="sunset" style="--g:linear-gradient(135deg,#f97316,#a855f7)" aria-label="Sunset"></button>
+      <button type="button" data-p="gold" style="--g:linear-gradient(135deg,#b8892b,#f3d98b)" aria-label="Gold"></button>
+      <button type="button" data-p="ice" style="--g:linear-gradient(135deg,#38bdf8,#6366f1)" aria-label="Ice"></button>
+      <button type="button" data-p="crimson" style="--g:linear-gradient(135deg,#fb923c,#e11d48)" aria-label="Crimson"></button>
+    </div>
+    <button class="pill" id="themeBtn" type="button" aria-label="Dark / Light" data-t="dark"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+  </div>
+</header>
+
+<main class="content">
+
+<section class="banner" aria-label="YNT Recap">
+  <svg class="art" viewBox="0 0 800 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a3)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--a1)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--a1)" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="520" cy="130" r="210" fill="url(#halo)"/>
+    <g stroke="#fff" stroke-opacity=".35" fill="url(#glass)" stroke-width="1.4">
+      <rect x="250" y="64" width="190" height="120" rx="16" transform="rotate(-9 345 124)" opacity=".55"/>
+      <rect x="330" y="110" width="190" height="120" rx="16" transform="rotate(7 425 170)" opacity=".7"/>
+    </g>
+    <g transform="rotate(-3 560 130)">
+      <rect x="440" y="52" width="250" height="156" rx="20" fill="url(#glass)" stroke="#fff" stroke-opacity=".65" stroke-width="1.8"/>
+      <path d="M440 78h250M440 182h250" stroke="#fff" stroke-opacity=".18"/>
+      <circle cx="565" cy="130" r="40" fill="url(#fg)"/>
+      <path d="M553 110v40l34-20z" fill="#fff"/>
+    </g>
+    <g fill="#fff"><circle cx="720" cy="40" r="2.2"/><circle cx="760" cy="150" r="1.8"/><circle cx="410" cy="30" r="1.6"/><circle cx="700" cy="226" r="2.2"/><path d="M742 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".9"/><path d="M380 214l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z" opacity=".8"/></g>
+  </svg>
+  <div class="bt">
+    <span class="tag"><svg class="i"><use href="#i-spark"/></svg>AI POWERED</span>
+    <h1>YNT <b>Recap</b></h1>
+    <p>ရုပ်ရှင်ကို မြန်မာလို အံ့ဩစရာ Recap Video ဖြစ်စေ!</p>
+    <small>Movie တင်လိုက်ရုံနဲ့ AI က ဇာတ်လမ်းကိုနားလည်ပြီး မြန်မာအသံနဲ့ Final Video ထုတ်ပေးပါတယ်</small>
+  </div>
+</section>
+
+<div class="strip" aria-label="Features"><span>Smart AI Recap</span><span>Natural Myanmar Voice</span><span>SRT စာတန်းထိုး (Copy)</span><span>မူရင်းစာတန်း Blur</span><span>MP4 Video Output</span></div>
+
+<div class="grid">
+
+<section class="card c4" id="upload">
+  <div class="head"><span class="num"><svg class="i"><use href="#i-upload"/></svg></span><div><h2>1. Upload Movie</h2><p>Movie file တစ်ခုရွေးပြီး စတင်ပါ။</p></div></div>
+  <div class="drop" id="drop"><span class="dropIcon"><svg class="i"><use href="#i-cloud"/></svg></span><strong id="dropTitle">Movie ကို ဒီမှာရွေးပါ</strong><small>MP4, MOV, MKV, WEBM • အများဆုံး 500MB</small><span class="choose"><svg class="i"><use href="#i-folder"/></svg>Choose File</span><input id="movie" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi" hidden></div>
+  <div class="fileInfo" id="fileInfo"></div>
+  <video class="preview" id="preview" controls></video>
+</section>
+
+<section class="card c8" id="voiceCard">
+  <div class="head"><span class="num"><svg class="i"><use href="#i-mic"/></svg></span><div><h2>2. Voice &amp; Style Settings</h2><p>▶ ကို နှိပ်ပြီး အသံတစ်ခုချင်း နားထောင်ကြည့်ပါ၊ ကြိုက်တာကို ရွေးပါ။</p></div></div>
+  <div class="row">
+    <div><label for="ttsEngine">အသံထုတ်တဲ့နည်း</label><select id="ttsEngine" class="selectBox"><option value="auto">🔁 Auto (Edge → Azure → Google → Gemini)</option><option value="gemini">✨ Gemini TTS</option><option value="edge" selected>🆓 Edge TTS (အခမဲ့၊ key မလို)</option><option value="elevenlabs">🎙️ ElevenLabs v3 (key လို)</option><option value="azure">☁️ Azure Speech</option><option value="google">🌐 Google Translate TTS</option></select></div>
+    <div><label for="language">ဘာသာစကား</label><select id="language" class="selectBox"><option value="my" selected>🇲🇲 မြန်မာ</option><option value="en">🇬🇧 English</option></select></div>
+  </div>
+  <span class="fl">Recap ပုံစံ</span>
+  <select id="recapStyle" hidden>
+    <option value="natural" selected>natural</option><option value="sync">sync</option><option value="cinematic">cinematic</option><option value="storytelling">storytelling</option><option value="short">short</option><option value="detailed">detailed</option>
+  </select>
+  <div class="chips" id="styleChips" role="radiogroup" aria-label="Recap ပုံစံ">
+    <button type="button" class="chip on" role="radio" aria-checked="true" data-v="natural"><em>📖</em><span>သဘာဝကျ<br>ပုံပြင်ပြော</span></button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-v="sync"><em>🎯</em><span>ကွက်တိ<br>ဘာသာပြန်</span></button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-v="cinematic"><em>🎬</em><span>Cinematic<br>Suspense</span></button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-v="storytelling"><em>💫</em><span>Storytelling<br>(စိတ်ခံစားမှု)</span></button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-v="short"><em>⚡</em><span>အတို အမြန်<br>(TikTok)</span></button>
+    <button type="button" class="chip" role="radio" aria-checked="false" data-v="detailed"><em>🔍</em><span>အသေးစိတ်<br>Detailed</span></button>
+  </div>
+  <span class="fl">Myanmar Voice</span>
+  <div class="voices" id="voices"></div>
+  <p class="vmsg" id="voiceMsg"></p>
+  <p class="hint">Azure / Google မှာ အမျိုးသား၊ အမျိုးသမီး နှစ်မျိုးပဲ ကွာပါတယ်။</p>
+  <div class="opt">
+    <span class="fl">အသံအမြန်နှုန်း</span>
+    <select id="voiceSpeed" hidden><option value="slow">slow</option><option value="normal" selected>normal</option><option value="fast">fast</option></select>
+    <div class="ratio" id="speedChips" role="radiogroup" aria-label="အသံအမြန်နှုန်း">
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="slow">🐢 ဖြည်းဖြည်း</button>
+      <button type="button" class="chip on" role="radio" aria-checked="true" data-v="normal">🎙️ ပုံမှန်</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="fast">⚡ မြန်မြန်</button>
+    </div>
+    <p class="hint">အသံကို အလိုအလျောက် ရှင်းလင်းအောင် ပြင်ပေးပါတယ် — အသံအတိုးအကျယ် ညီအောင်၊ ဆူညံသံ/click မကြားအောင်။ Scene ထဲ မဆန့်ရင် အမြန်နှုန်းကို အလိုအလျောက် ချိန်ပေးပါတယ်။</p>
+  </div>
+</section>
+
+<section class="card c7" id="burnCard">
+  <div class="head"><span class="num"><svg class="i"><use href="#i-sliders"/></svg></span><div><h2>3. Customize Options</h2><p>မူရင်းစာတန်း Blur နဲ့ Video အချိုးအစား (ရွေးချယ်စရာ)။</p></div></div>
+
+  <div class="stageWrap" id="stageWrap">
+    <div class="stage" id="stage"><video id="stageVideo" muted playsinline preload="metadata"></video><div class="boxLayer" id="boxLayer"></div></div>
+    <input class="seek" id="seek" type="range" min="0" max="1000" value="100" aria-label="Video ကို ရွှေ့ကြည့်ရန်">
+    <p class="hint">Slider ကို ရွှေ့ပြီး မူရင်းစာတန်းထိုး ပေါ်တဲ့ frame ကို ရှာပြီး Blur အကွက်ကို အဲဒီပေါ် တင်ပါ။</p>
+  </div>
+  <p class="hint" id="noMovie">Movie ရွေးပြီးရင် ဒီမှာ Preview ပေါ်ပါမယ်။</p>
+
+  <div class="opt">
+    <div class="lab"><label for="outputRatio">Aspect Ratio</label><span>Final MP4</span></div>
+    <select class="selectBox" id="outputRatio" aria-label="Video aspect ratio" hidden>
+      <option value="original">မူရင်းအချိုးအစားအတိုင်း</option>
+      <option value="9:16">9:16 — TikTok / Shorts / Reels</option>
+      <option value="16:9">16:9 — YouTube</option>
+    </select>
+    <div class="ratio" id="ratioChips" role="radiogroup" aria-label="Aspect ratio">
+      <button type="button" class="chip on" role="radio" aria-checked="true" data-v="original">မူရင်း</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="9:16">9:16</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-v="16:9">16:9</button>
+    </div>
+    <p class="hint">ပုံကို မဖြတ်ဘဲ အချိုးအစားမကိုက်တဲ့နေရာမှာ အနက်ရောင်အနားဖြည့်ပေးပါမယ်။ 9:16 = TikTok / Shorts / Reels၊ 16:9 = YouTube။</p>
+  </div>
+
+  <div class="opt">
+    <div class="noteBox"><b>📝 မြန်မာစာတန်းထိုးကို SRT အဖြစ် ထုတ်ပေးပါမယ်</b>Video ထဲမှာ တိုက်ရိုက် မထိုးတော့ပါဘူး။ Video ပြီးရင် အောက်က Video Preview မှာ SRT စာကို Copy ကူးလို့ ဒါမှမဟုတ် .srt ဖိုင် Download လုပ်လို့ ရပါမယ်။ အချိန်တွေက အသံအတိုင်း တိတိကျကျ ကိုက်ပါတယ်။</div>
+  </div>
+
+  <div class="opt">
+    <label class="sw"><span>Blur ဖုံးမယ်</span><input type="checkbox" id="blurOn"><i></i></label>
+    <div id="boxList"></div>
+    <button type="button" class="dashbtn" id="addBox">+ Blur အကွက် ထည့်မယ်</button>
+    <div class="subbox off" id="blurOpts">
+      <div class="lab"><label for="blurStr">Blur ပြင်းအား</label><span id="blurStrV">အလတ်</span></div>
+      <input class="rng" id="blurStr" type="range" min="1" max="10" value="3">
+      <p class="hint">Preview ပေါ်က အကွက်ကို ဆွဲရွှေ့ပါ၊ ထောင့်က ပုံစံလေးကို ဆွဲပြီး အရွယ်အစား ပြင်ပါ။</p>
+    </div>
+  </div>
+</section>
+
+<div class="stack c5">
+  <section class="card" id="genCard">
+    <div class="head"><span class="num"><svg class="i"><use href="#i-spark"/></svg></span><div><h2>4. Generate Video</h2><p>Button ကိုနှိပ်ပြီး Recap Video ထုတ်ပါ။</p></div></div>
+    <label class="chk"><input type="checkbox" id="reviewChk" checked><span>Gemini ရေးတဲ့ Script ကို အရင်ကြည့်ပြီး ပြင်မယ် (ပြင်ပြီးမှ အသံ၊ ဗီဒီယိုထုတ်မယ်)</span></label>
+    <button class="generate" id="generate">✨ Generate Recap Video →</button>
+    <div class="note">သဘာဝကျကျ စကားပြောပုံစံနဲ့ Story Event + Movie Shot ကို အစဉ်လိုက်ချိတ်ပြီး narration နဲ့ မူရင်း footage ကို synchronize လုပ်ပါတယ်။</div>
+  </section>
+
+  <section class="card progressCard" id="progressCard">
+    <div class="progressTop"><strong id="stageTitle">Processing...</strong><span class="pct" id="pct">0%</span></div>
+    <div class="barTrack"><div class="bar" id="bar"></div></div>
+    <div class="steps">
+      <div class="step" data-stage="Upload"><i><svg class="i"><use href="#i-upload"/></svg></i>Upload</div>
+      <div class="step" data-stage="Transcript"><i><svg class="i"><use href="#i-mic"/></svg></i>Whisper</div>
+      <div class="step" data-stage="Recap"><i><svg class="i"><use href="#i-text"/></svg></i>Script</div>
+      <div class="step" data-stage="Voice"><i><svg class="i"><use href="#i-vol"/></svg></i>Voice</div>
+      <div class="step" data-stage="FFmpeg"><i><svg class="i"><use href="#i-film"/></svg></i>Render</div>
+    </div>
+    <div class="message" id="message">စတင်ရန် ပြင်ဆင်နေပါတယ်...</div>
+    <div class="error" id="error"></div>
+    <button class="ghost" id="restartJobBtn" type="button">🔄 အလုပ်ရပ်သွားရင် Movie အသစ်နဲ့ ပြန်စမယ်</button>
+    <p class="hint" style="margin-top:8px">Progress အချိန်ကြာကြာ မတိုးတော့ပါက ဒီခလုတ်ကိုနှိပ်ပြီး Movie ကို ပြန်ရွေးကာ အစကနေ စနိုင်ပါတယ်။ လက်ရှိ server အလုပ်ကို ဒီခလုတ်က အတိအကျ cancel မလုပ်နိုင်ပါ။</p>
+  </section>
+
+  <section class="card scriptCard" id="scriptCard">
+    <div class="head"><span class="num"><svg class="i"><use href="#i-text"/></svg></span><div><h2>Recap Script</h2><p>စာကို လိုသလို ပြင်ပါ၊ ▶ နဲ့ အသံနားထောင်ကြည့်ပါ။ <span id="scriptCount"></span></p></div></div>
+    <div id="scriptList"></div>
+    <button class="generate" id="renderBtn">✅ Script အတည်ပြုပြီး Video ထုတ်မယ်</button>
+  </section>
+
+  <section class="card result" id="result">
+    <div class="head"><span class="num"><svg class="i f"><use href="#i-play"/></svg></span><div><h2>Video Preview</h2><p>ပြီးပါပြီ။ Video ကို ကြည့်ပြီး Download လုပ်နိုင်ပါတယ်။</p></div></div>
+    <video class="video" id="finalVideo" controls></video>
+    <a class="download" id="download" href="#"><svg class="i"><use href="#i-down"/></svg>Download MP4</a>
+    <div class="srt" id="srtBox" style="display:none">
+      <div class="srtHead"><b>📝 စာတန်းထိုး (SRT)</b><span id="srtInfo"></span></div>
+      <textarea id="srtText" readonly spellcheck="false" aria-label="SRT စာတန်းထိုး"></textarea>
+      <div class="srtBtns"><button type="button" class="btn2 pri" id="srtCopy">📋 SRT Copy</button><a class="btn2" id="srtDl" href="#" download>⬇️ .srt Download</a></div>
+      <p class="vmsg ok" id="srtMsg" role="status"></p>
+    </div>
+    <p class="summary" id="summary"></p>
+    <button class="ghost" id="newBtn" type="button">🔄 Movie အသစ်နဲ့ ပြန်စမယ်</button>
+  </section>
+</div>
+
+
+<section class="card c12" id="thumbCard">
+  <div class="head"><span class="num"><svg class="i"><use href="#i-film"/></svg></span><div><h2>Thumbnail Studio</h2><p>AI က Movie ထဲက အဓိကဇာတ်ကောင်/နေရာ ၃ ပုံ ရွေးပေးပြီး ခေါင်းစဉ်ပါ အကြံပေးပါမယ်။ ကြိုက်တာ ရွေးမယ်၊ ပေါင်းမယ်၊ ဖောင့်/အရောင် ပြောင်းမယ်၊ AI နဲ့ အလန်းစား ထုတ်မယ်။</p></div></div>
+
+  <div class="tStep">
+    <div class="tHead"><b><span class="tn">1</span>အဓိက ပုံ ၃ ပုံ</b><button type="button" class="btn2" id="thumbAnalyze" disabled>🔍 AI နဲ့ ပြန်ရွေးခိုင်းမယ်</button></div>
+    <div class="pickGrid" id="thumbPicks" aria-live="polite"></div>
+    <p class="hint" id="thumbHint">အပေါ်က "1. Upload Movie" မှာ Movie ရွေးလိုက်ရင် AI က အဓိကပုံတွေ ရွေးပေးပါမယ်။</p>
+    <details class="allWrap"><summary>🎞️ Frame အားလုံးကြည့်ပြီး ကိုယ်တိုင်ရွေးမယ်</summary><div class="allGrid" id="thumbAll"></div></details>
+  </div>
+
+  <div class="tools">
+    <div>
+      <canvas class="thumbCv" id="thumbCv" width="1920" height="1080" aria-label="Thumbnail preview"></canvas>
+      <div class="opt"><span class="fl">ပုံပေါင်းပုံစံ <small id="thumbSelInfo"></small></span>
+        <div class="chips lay" id="thumbLayout" role="radiogroup" aria-label="ပုံပေါင်းပုံစံ">
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-v="single">🖼️ တစ်ပုံ</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="split">◩ ခွဲ ၂ပုံ</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="blend">🌫️ ရောစပ်</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="triple">▥ ၁+၂</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="trio">▮▮▮ ၃ပိုင်း</button>
+        </div>
+        <label class="fl" for="thumbZoom" style="margin-top:12px">ပုံ Zoom <small id="thumbZoomV">100%</small></label>
+        <input class="seek" id="thumbZoom" type="range" min="100" max="170" value="100" style="margin-top:0">
+      </div>
+      <div class="tStep inner" id="erasePanel" style="margin-top:14px">
+        <div class="tHead"><b><span class="tn">🧽</span>မူရင်းစာ ဖျောက်ရန်</b></div>
+        <p class="hint" style="margin:0 0 10px">ပုံပေါ်က မူရင်းစာ (ဥပမာ MOTIVE) ရှိတဲ့နေရာကို ခလုတ်နှိပ်ပြီး ဘောက်စ်ဆွဲပါ။ ဒါမှမဟုတ် အောက်ခြေ/အပေါ်ကို ဖြတ်ထုတ်လို့ရတယ်။</p>
+        <div class="two">
+          <button type="button" class="btn2" id="eraseToggle">✏️ ဘောက်စ် ဆွဲမယ်</button>
+          <button type="button" class="btn2" id="eraseBottom">⬇️ အောက်ခြေစာတန်း ဖုံးမယ်</button>
+        </div>
+        <div class="chips moods" id="eraseMode" role="radiogroup" aria-label="ဖျောက်ပုံစံ" style="margin-top:10px">
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-v="blur">🌫️ Blur</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="mosaic">🔳 Mosaic</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="bar">⬛ အနက်ဖုံး</button>
+        </div>
+        <label class="fl" for="eraseStr" style="margin-top:10px">Blur အားပြင်း <small id="eraseStrV">14</small></label>
+        <input class="seek" id="eraseStr" type="range" min="6" max="40" value="14" style="margin-top:0">
+        <div class="titleChips" id="eraseList" style="margin-top:8px"></div>
+        <div class="two" style="margin-top:6px">
+          <div><label class="fl" for="thumbCropT">အပေါ်က ဖြတ်ထုတ် <small id="thumbCropTV">0%</small></label><input class="seek" id="thumbCropT" type="range" min="0" max="30" value="0" style="margin-top:0"></div>
+          <div><label class="fl" for="thumbCropB">အောက်က ဖြတ်ထုတ် <small id="thumbCropBV">0%</small></label><input class="seek" id="thumbCropB" type="range" min="0" max="30" value="0" style="margin-top:0"></div>
+        </div>
+      </div>
+      <div class="opt"><span class="fl">ပုံမူကွဲများ <small>(နှိပ်ပြီး ရွေးပါ)</small></span>
+        <div class="verStrip" id="thumbVers"></div></div>
+      <video id="thumbVideo" muted playsinline preload="auto" style="display:none"></video>
+    </div>
+
+    <div class="tcol">
+      <div class="tStep inner">
+        <div class="tHead"><b><span class="tn">2</span>ခေါင်းစဉ်</b></div>
+        <label class="fl" for="thumbStory">ဇာတ်လမ်းအကျဉ်း <small>(မရေးလည်းရ — Recap script ရှိရင် အလိုအလျောက်ယူမယ်)</small></label>
+        <textarea id="thumbStory" class="txt" rows="3" maxlength="3000" placeholder="ဥပမာ - မိန်းကလေးတစ်ယောက် အလုပ်လျှောက်ရန်လာပြီး ကုမ္ပဏီရဲ့ လျှို့ဝှက်ချက်ကို တွေ့သွားတယ်..."></textarea>
+        <button type="button" class="btn2 pri" id="thumbTitleGen" style="width:100%;margin:8px 0 6px" disabled>✍️ ဇာတ်လမ်းနဲ့ လိုက်တဲ့ ခေါင်းစဉ် ရေးပေးမယ်</button>
+        <p class="vmsg" id="thumbTitleMsg" role="status" style="margin:0 0 8px"></p>
+        <div class="titleChips" id="thumbTitles"></div>
+        <textarea id="thumbTitle" class="txt" rows="2" maxlength="80" placeholder="ဥပမာ - ကမ္ဘာပျက်မယ့်နေ့" aria-label="ခေါင်းစဉ်">ကမ္ဘာပျက်မယ့်နေ့</textarea>
+        <label class="fl" for="thumbSub" style="margin-top:10px">စာတန်းငယ် (မလိုရင် ဖျက်ထားပါ)</label>
+        <div class="titleChips" id="thumbSubs"></div>
+        <input id="thumbSub" class="txt" maxlength="50" value="Movie Recap မြန်မာ">
+      </div>
+
+      <div class="tStep inner">
+        <div class="tHead"><b><span class="tn">3</span>ဖောင့် · စတိုင် · အရောင်</b></div>
+        <span class="fl">ဖောင့်</span>
+        <div class="chips fonts" id="thumbFont" role="radiogroup" aria-label="ဖောင့်"></div>
+        <span class="fl" style="margin-top:12px">စာလုံးစတိုင်</span>
+        <div class="chips sty" id="thumbStyle" role="radiogroup" aria-label="စာလုံးစတိုင်"></div>
+        <span class="fl" style="margin-top:12px">အရောင်အစုံ <small>(နှိပ်ရုံပဲ)</small></span>
+        <div class="swatches" id="thumbPal"></div>
+        <div class="colorRow">
+          <label>အပေါ်<input type="color" id="cFill1" value="#fff4b0"></label>
+          <label>အောက်<input type="color" id="cFill2" value="#ff8a00"></label>
+          <label>ဘောင်<input type="color" id="cStroke" value="#000000"></label>
+          <label>Glow/နောက်ခံ<input type="color" id="cGlow" value="#ffb300"></label>
+        </div>
+        <div class="two" style="margin-top:12px">
+          <div><label class="fl" for="thumbSize">စာအရွယ် <small id="thumbSizeV">100%</small></label><input class="seek" id="thumbSize" type="range" min="60" max="130" value="100" style="margin-top:0"></div>
+          <div><span class="fl">စာတည်နေရာ</span>
+            <div class="ratio three" id="thumbPos" role="radiogroup" aria-label="စာတည်နေရာ">
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="top">အပေါ်</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="middle">အလယ်</button>
+              <button type="button" class="chip on" role="radio" aria-checked="true" data-v="bottom">အောက်</button>
+            </div></div>
+        </div>
+      </div>
+
+      <div class="tStep inner">
+        <div class="tHead"><b><span class="tn">▣</span>ဘောင် (Frame)</b></div>
+        <div class="chips sty" id="thumbBStyle" role="radiogroup" aria-label="ဘောင်ပုံစံ">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="none">🚫 ဘောင်မရှိ</button>
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-v="gradient">🌈 ရောင်စုံ</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="solid">⬜ တစ်ရောင်</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="neon">💡 Neon</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="double">◫ နှစ်ထပ်</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="inner">▢ ပုံပေါ်ဘောင်</button>
+        </div>
+        <span class="fl" style="margin-top:12px">ဘောင်အရောင်</span>
+        <div class="swatches" id="thumbBPal"></div>
+        <div class="colorRow" style="grid-template-columns:repeat(2,1fr)">
+          <label>အရောင် ၁<input type="color" id="bColA" value="#ff2ea6"></label>
+          <label>အရောင် ၂<input type="color" id="bColB" value="#00e5ff"></label>
+        </div>
+        <label class="fl" for="thumbBW" style="margin-top:12px">ဘောင်ထူ <small id="thumbBWV">2.4%</small></label>
+        <input class="seek" id="thumbBW" type="range" min="5" max="80" value="24" style="margin-top:0">
+      </div>
+
+      <div class="tStep inner aiBox">
+        <div class="tHead"><b><span class="tn">4</span>✨ AI အလန်းစား ထုတ်ပေးမယ်</b></div>
+        <p class="hint" style="margin:0 0 10px">ရွေးထားတဲ့ ပုံ(ပေါင်းထားတာပါ) ကို AI က Movie Poster အဆင့် လှအောင် ပြန်ဆွဲပေးပါမယ်။ စာကိုတော့ ဒီမှာ ကိုယ်တိုင်ထည့်လို့ မြန်မာစာ မှန်ပါတယ်။</p>
+        <div class="chips moods" id="thumbMood" role="radiogroup" aria-label="AI အရောင်ခံစားချက်">
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-v="cinematic">🎬 Cinematic</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="fire">🔥 Action</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="neon">🌆 Neon</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="dark">🌑 Dark</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="gold">👑 Gold</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="fantasy">🔮 Fantasy</button>
+        </div>
+        <button type="button" class="btn2 pri aiGo" id="thumbAiGen" style="width:100%;margin-top:12px" disabled>✨ AI နဲ့ ပုံလှ ထုတ်မယ်</button>
+        <p class="vmsg" id="thumbAiMsg" role="status"></p>
+      </div>
+
+      <div class="tStep inner">
+        <div class="tHead"><b><span class="tn">5</span>ပြီးစီး</b></div>
+        <div class="ratio" id="thumbRatio" role="radiogroup" aria-label="Thumbnail အချိုးအစား">
+          <button type="button" class="chip on" role="radio" aria-checked="true" data-v="16:9">16:9 · YouTube</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-v="9:16">9:16 · TikTok</button>
+        </div>
+        <div class="opt" style="margin-top:12px;padding-top:12px"><label class="sw"><span>ပုံကို ပိုလင်း/ပိုရောင်စေမယ်</span><input type="checkbox" id="thumbPop" checked><i></i></label></div>
+        <button type="button" class="btn2 pri" id="thumbDl" style="width:100%;margin-top:12px" disabled>⬇️ Thumbnail PNG Download</button><p class="vmsg ok" id="thumbMsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card c12 srtTool" id="srtToolCard">
+  <div class="head"><span class="num"><svg class="i"><use href="#i-text"/></svg></span><div><h2>SRT Tool</h2><p>တခြား Video တစ်ခုခု တင်ပါ — စကားပြောကို နားထောင်ပြီး SRT စာတန်းထိုး ထုတ်ပေးပါမယ်။</p></div></div>
+  <div class="tools">
+    <div>
+      <div class="drop" id="srtDrop"><span class="dropIcon"><svg class="i"><use href="#i-cloud"/></svg></span><strong id="srtDropTitle">Video ကို ဒီမှာရွေးပါ</strong><small>MP4, MOV, MKV, WEBM • အများဆုံး 500MB</small><span class="choose"><svg class="i"><use href="#i-folder"/></svg>Choose File</span><input id="srtMovie" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi" hidden></div>
+      <div class="two" style="margin-top:14px">
+        <div><label class="fl" for="srtLang">Video ထဲက စကားပြောဘာသာ</label>
+          <select class="selectBox" id="srtLang"><option value="auto">အလိုအလျောက် သိမယ်</option><option value="en">English</option><option value="th">ไทย Thai</option><option value="zh">中文 Chinese</option><option value="ja">日本語 Japanese</option><option value="ko">한국어 Korean</option><option value="hi">हिन्दी Hindi</option><option value="id">Indonesian</option><option value="vi">Tiếng Việt</option><option value="my">မြန်မာ</option></select></div>
+        <div style="display:flex;align-items:flex-end"><label class="sw" style="width:100%"><span>မြန်မာလို ဘာသာပြန်မယ်</span><input type="checkbox" id="srtTr" checked><i></i></label></div>
+      </div>
+      <button type="button" class="btn2 pri" id="srtGo" style="width:100%;margin-top:14px" disabled>📝 SRT ထုတ်မယ်</button>
+      <div class="prog" id="srtProg" style="display:none"><i id="srtBar"></i></div>
+      <p class="vmsg" id="srtToolMsg" role="status"></p>
+    </div>
+    <div>
+      <div class="srtHead"><b>📝 SRT ရလဒ်</b><span id="srtToolInfo"></span></div>
+      <textarea id="srtToolText" readonly spellcheck="false" aria-label="SRT ရလဒ်" style="min-height:230px;font-family:ui-monospace,'Noto Sans Myanmar',monospace;font-size:12.5px;white-space:pre" placeholder="SRT ဒီမှာ ပေါ်လာပါမယ်..."></textarea>
+      <div class="srtBtns"><button type="button" class="btn2 pri" id="srtToolCopy" disabled>📋 SRT Copy</button><a class="btn2" id="srtToolDl" href="#" download style="pointer-events:none;opacity:.55">⬇️ .srt Download</a></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="foot"><span><b>YNT Recap</b> - Your Smart AI Video Creator</span><span>Make Your Story More Amazing...</span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const STYLE_DEFAULT='natural';
+let selectedFile=null,jobId=null,pollTimer=null,voiceName='Kore',busy=false,fails=0,audio=null,scenes=[],t0=0;
+const VOICES=[['Kore','Female','နူးညံ့'],['Aoede','Female','ကြည်လင်'],['Leda','Female','ငယ်ရွယ်'],['Zephyr','Female','တောက်ပ'],['Puck','Male','တက်ကြွ'],['Charon','Male','တည်ငြိမ်'],['Fenrir','Male','ပြင်းထန်'],['Orus','Male','ခိုင်မာ'],['Thiha','Male','သီဟ · မြန်မာအသံ'],['Nilar','Female','နီလာ · မြန်မာအသံ']];
+const SAMPLE={my:'မင်္ဂလာပါ။ ဒီဇာတ်လမ်းလေးကို အခု ကျွန်တော် ပြန်ပြောပြပါမယ်။',en:'Hello! Let me tell you this story from the very beginning.'};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const store={get(){try{return localStorage.getItem('ynt_job')}catch{return null}},set(v){try{v?localStorage.setItem('ynt_job',v):localStorage.removeItem('ynt_job')}catch{}}};
+function friendly(m){
+  m=String(m||'');
+  if(/429|quota|rate limit/i.test(m))m+='\n💡 Gemini အခမဲ့ quota ကန့်သတ်ချက် ပြည့်နေပါတယ်။ နာရီအနည်းငယ် စောင့်ပါ၊ ဒါမှမဟုတ် GEMINI_API_KEY အသစ် ထည့်ပါ။';
+  else if(/Script မတွေ့|Movie file မတွေ့/i.test(m))m+='\n💡 Server ပြန်စတင်သွားလို့ ဖိုင်ပျောက်နိုင်ပါတယ်။ Movie ကို ပြန်တင်ပြီး Start လုပ်ပါ။';
+  return m;
+}
+const drop=$('drop'),movie=$('movie');
+drop.onclick=()=>movie.click();
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files?.[0];if(f){selectedFile=f;showFile()}});
+movie.onchange=()=>{selectedFile=movie.files?.[0]||null;showFile()};
+function showFile(){
+  if(!selectedFile)return;
+  $('dropTitle').textContent='✅ Movie ရွေးပြီးပါပြီ';$('fileInfo').style.display='block';
+  $('fileInfo').textContent=`🎥 ${selectedFile.name} • ${(selectedFile.size/1024/1024).toFixed(1)} MB`;
+  const u=URL.createObjectURL(selectedFile);$('preview').style.display='block';$('preview').src=u;window.onMovieSelected&&window.onMovieSelected(u);window.onThumbMovie&&window.onThumbMovie(u);
+}
+
+/* ---------- subtitle + blur options ---------- */
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const stage=$('stage'),layer=$('boxLayer'),sv=$('stageVideo');
+let boxes=[],selBox=-1,drag=null;
+const radioVal=n=>document.querySelector('input[name="'+n+'"]:checked')?.value;
+const sigma=()=>Math.round(4+3.4*Number($('blurStr').value));
+const LV=['အနည်းငယ်','အနည်းငယ်','အလတ်','အလတ်','အလတ်','အလတ်','ပြင်းပြင်း','ပြင်းပြင်း','အရမ်းပြင်း','အရမ်းပြင်း'];
+function applyBlur(){
+  const on=$('blurOn').checked;
+  $('blurOpts').classList.toggle('off',!on);
+  layer.style.display=on?'block':'none';
+  const px=Math.max(2,Math.round(sigma()*stage.clientWidth/1280));
+  layer.querySelectorAll('.bx').forEach(e=>{e.style.webkitBackdropFilter=e.style.backdropFilter='blur('+px+'px)'});
+  $('blurStrV').textContent=LV[Number($('blurStr').value)-1];
+}
+function renderBoxes(){
+  layer.innerHTML=boxes.map((b,i)=>'<div class="bx'+(i===selBox?' sel':'')+'" data-i="'+i+'" style="left:'+b.x*100+'%;top:'+b.y*100+'%;width:'+b.w*100+'%;height:'+b.h*100+'%"><b>'+(i+1)+'</b><span class="rs" data-rs="1"></span></div>').join('');
+  $('boxList').innerHTML=boxes.map((b,i)=>'<div class="brow"><span>အကွက် '+(i+1)+'</span><button type="button" data-del="'+i+'">ဖျက်မယ်</button></div>').join('');
+  $('addBox').disabled=boxes.length>=6;
+  applyBlur();
+}
+$('addBox').onclick=()=>{
+  if(boxes.length>=6)return;
+  boxes.push({x:.06,y:.78,w:.88,h:.14});selBox=boxes.length-1;
+  $('blurOn').checked=true;renderBoxes();
+};
+$('boxList').onclick=e=>{
+  const d=e.target.closest('[data-del]');if(!d)return;
+  boxes.splice(Number(d.dataset.del),1);selBox=-1;renderBoxes();
+};
+layer.addEventListener('pointerdown',e=>{
+  const bx=e.target.closest('.bx');if(!bx)return;
+  const i=Number(bx.dataset.i),r=stage.getBoundingClientRect();
+  selBox=i;
+  drag={i,mode:e.target.dataset.rs?'resize':'move',sx:e.clientX,sy:e.clientY,o:{...boxes[i]},w:r.width,h:r.height};
+  try{bx.setPointerCapture(e.pointerId)}catch{}
+  layer.querySelectorAll('.bx').forEach(el=>el.classList.toggle('sel',Number(el.dataset.i)===i));
+  e.preventDefault();
+});
+layer.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=(e.clientX-drag.sx)/drag.w,dy=(e.clientY-drag.sy)/drag.h,b=boxes[drag.i],o=drag.o;
+  if(drag.mode==='move'){b.x=clamp(o.x+dx,0,1-o.w);b.y=clamp(o.y+dy,0,1-o.h)}
+  else{b.w=clamp(o.w+dx,.06,1-o.x);b.h=clamp(o.h+dy,.04,1-o.y)}
+  const el=layer.querySelector('.bx[data-i="'+drag.i+'"]');
+  if(el){el.style.left=b.x*100+'%';el.style.top=b.y*100+'%';el.style.width=b.w*100+'%';el.style.height=b.h*100+'%'}
+});
+['pointerup','pointercancel'].forEach(t=>layer.addEventListener(t,()=>{drag=null}));
+['blurOn','blurStr'].forEach(id=>$(id).addEventListener('input',applyBlur));
+$('seek').addEventListener('input',()=>{if(sv.duration)sv.currentTime=sv.duration*Number($('seek').value)/1000});
+sv.addEventListener('loadedmetadata',()=>{
+  const r=sv.videoWidth/sv.videoHeight||16/9;
+  stage.style.aspectRatio=String(r);stage.style.width='min(100%,'+Math.round(340*r)+'px)';
+  sv.currentTime=Math.max(0.1,(sv.duration||1)*0.1);
+  applyBlur();
+});
+if(window.ResizeObserver)new ResizeObserver(()=>{applyBlur()}).observe(stage);
+window.onMovieSelected=u=>{
+  $('stageWrap').style.display='block';$('noMovie').style.display='none';
+  sv.src=u;
+};
+function burnPayload(){
+  const boxesOut=boxes.map(b=>({x:+b.x.toFixed(4),y:+b.y.toFixed(4),w:+b.w.toFixed(4),h:+b.h.toFixed(4)}));
+  return{
+    aspectRatio:$('outputRatio')?.value||'original',
+    subtitle:{enabled:false},
+    blur:{enabled:$('blurOn').checked&&boxesOut.length>0,boxes:boxesOut,strength:sigma()}
+  };
+}
+applyBlur();
+const voiceCard=(n,g,d,i)=>`<div class="vc"><input type="radio" name="vsel" id="v_${n}" value="${n}"${n===voiceName?' checked':''}><label for="v_${n}"><em class="av ${g==='Female'?'f':'m'}">${n[0]}</em><span class="vt"><b>${n}</b><span>${g} · ${d}</span></span><span class="eq"><s></s><s></s><s></s></span></label><button type="button" class="play" data-v="${n}" aria-label="${n} အသံနားထောင်">▶</button></div>`;
+function renderVoices(){
+  $('voices').innerHTML=VOICES.map(([n,g,d],i)=>voiceCard(n,g,d,i)).join('');
+}
+renderVoices();
+$('voices').addEventListener('change',e=>{
+  const r=e.target.closest('input[name="vsel"]');if(!r)return;
+  voiceName=r.value;
+});
+$('voices').addEventListener('click',e=>{
+  const pb=e.target.closest('.play');
+  if(pb)preview(SAMPLE[$('language').value]||SAMPLE.my,pb,pb.dataset.v);
+});
+async function preview(text,btn,voice){
+  if(audio){audio.pause();audio=null}
+  const old=btn.textContent;btn.textContent='⏳';btn.disabled=true;$('voiceMsg').textContent='';$('voiceMsg').classList.remove('ok');
+  try{
+    const r=await fetch('/api/tts-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice:voice||voiceName,ttsEngine:$('ttsEngine').value})});
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||'နမူနာ မထုတ်နိုင်ပါ')}
+    const vc=btn.closest('.vc');document.querySelectorAll('.vc.playing').forEach(x=>x.classList.remove('playing'));
+    audio=new Audio(URL.createObjectURL(await r.blob()));if(vc){vc.classList.add('playing');audio.onended=audio.onpause=()=>vc.classList.remove('playing')}await audio.play();
+  }catch(e){$('voiceMsg').textContent='❌ '+e.message}
+  btn.textContent=old;btn.disabled=false;
+}
+function showErr(m){$('progressCard').style.display='block';$('error').style.display='block';$('error').textContent='❌ '+friendly(m)}
+function stepIndex(p){return p>=100?5:p<12?0:p<56?1:p<64?2:p<68?3:4}
+function elapsed(){if(!t0)return'';const s=Math.floor((Date.now()-t0)/1000);return` ⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function renderStatus(d){
+  const p=Math.max(0,Math.min(100,Number(d.progress)||0));
+  $('progressCard').style.display='block';$('pct').textContent=p+'%';$('bar').style.width=p+'%';
+  $('stageTitle').textContent=d.status==='script_ready'?'Script အဆင်သင့်ပါပြီ ✍️':d.status==='completed'?'ပြီးပါပြီ 🎉':(d.stage||'Processing');
+  $('message').textContent=(d.message||'')+(d.status==='processing'?elapsed():'');
+  const cur=d.status==='script_ready'?3:stepIndex(p);
+  document.querySelectorAll('.step').forEach((el,i)=>{el.classList.remove('active','done');if(i<cur)el.classList.add('done');else if(i===cur&&d.status!=='error')el.classList.add('active')});
+  $('error').style.display=d.error?'block':'none';if(d.error)$('error').textContent='❌ '+friendly(d.error);
+}
+function stop(){clearInterval(pollTimer);busy=false;$('generate').disabled=false;$('renderBtn').disabled=false}
+function startPoll(){clearInterval(pollTimer);fails=0;busy=true;pollTimer=setInterval(poll,1800);poll()}
+async function poll(){
+  if(!jobId)return;
+  try{
+    const r=await fetch('/api/status/'+encodeURIComponent(jobId),{cache:'no-store'});
+    const d=await r.json();
+    if(r.status===404){stop();store.set(null);return}
+    if(!r.ok)throw new Error(d?.error||'Status မဖတ်နိုင်ပါ');
+    fails=0;renderStatus(d);
+    if(d.status==='script_ready'){stop();await loadScript()}
+    else if(d.status==='completed'){stop();showResult(d);confetti()}
+    else if(d.status==='error'){stop()}
+  }catch(e){fails++;if(fails>40){stop();showErr(e.message)}}
+}
+function mmss(s){s=Math.max(0,Math.round(Number(s)||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+async function loadScript(){
+  const r=await fetch('/api/script/'+encodeURIComponent(jobId),{cache:'no-store'});const d=await r.json().catch(()=>({}));
+  if(!r.ok){showErr(d?.error||'Script မဖတ်နိုင်ပါ');return}
+  scenes=d.scenes||[];
+  $('scriptList').innerHTML=scenes.map((s,i)=>`<div class="scene"><div class="sh"><b>#${esc(s.index)}</b><span>${mmss(s.start)} – ${mmss(s.end)}</span><button type="button" class="mini" data-i="${i}">▶ နားထောင်</button></div><textarea data-i="${i}" aria-label="Scene ${esc(s.index)} script">${esc(s.narration)}</textarea></div>`).join('');
+  $('scriptList').querySelectorAll('.mini').forEach(b=>b.onclick=()=>preview($('scriptList').querySelector('textarea[data-i="'+b.dataset.i+'"]').value,b,voiceName));
+  $('scriptList').querySelectorAll('textarea').forEach(t=>t.oninput=count);count();
+  $('scriptCard').style.display='block';$('scriptCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function count(){const n=[...$('scriptList').querySelectorAll('textarea')].reduce((a,t)=>a+t.value.length,0);$('scriptCount').textContent=scenes.length+' scenes · '+n+' လုံး'}
+function showResult(d){
+  $('result').style.display='block';loadSrt();
+  const url='/api/download/'+encodeURIComponent(jobId);
+  $('finalVideo').src=url;$('download').href=url;
+  $('summary').textContent=`${d.scenePlan?.scenes||scenes.length||0} scenes • သဘာဝကျကျ စကားပြောပုံစံ`;
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function loadSrt(){
+  const box=$('srtBox'),id=jobId;box.style.display='none';
+  try{
+    const r=await fetch('/api/srt/'+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)return;
+    const t=await r.text();if(!t.trim()||id!==jobId)return;
+    $('srtText').value=t;$('srtDl').href='/api/srt/'+encodeURIComponent(id)+'?download=1';
+    $('srtInfo').textContent=t.trim().split(/\n\s*\n/).length+' cues';$('srtMsg').textContent='';box.style.display='block';
+  }catch{}
+}
+$('srtCopy').onclick=async()=>{
+  const ta=$('srtText');let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true}catch{ta.focus();ta.select();try{ok=document.execCommand('copy')}catch{}}
+  $('srtMsg').textContent=ok?'✅ SRT စာ Copy ကူးပြီးပါပြီ':'❌ Copy မရပါ၊ စာကို ရွေးပြီး ကိုယ်တိုင် Copy လုပ်ပါ';
+};
+function resetAll(){
+  stop();store.set(null);jobId=null;scenes=[];selectedFile=null;t0=0;
+  ['progressCard','scriptCard','result','fileInfo','preview'].forEach(i=>$(i).style.display='none');
+  $('preview').removeAttribute('src');$('finalVideo').removeAttribute('src');movie.value='';$('srtBox').style.display='none';$('srtText').value='';
+  $('dropTitle').textContent='Movie ကို ဒီမှာရွေးပါ';$('upload').scrollIntoView({behavior:'smooth'});
+}
+$('newBtn').onclick=resetAll;
+$('restartJobBtn').onclick=()=>{
+  if(confirm('လက်ရှိအလုပ်ကို ဒီစာမျက်နှာမှာ ရှင်းပြီး Movie အသစ်နဲ့ အစကနေ ပြန်စမလား? မူလ server process ကိုတော့ အလိုအလျောက် cancel မလုပ်နိုင်ပါ။')) resetAll();
+};
+$('generate').onclick=async()=>{
+  if(busy)return;
+  if(!selectedFile){showErr('အရင် Movie ရွေးပါ');return}
+  if(selectedFile.size>500*1024*1024){showErr('Video က 500MB ထက် မကျော်ရပါ');return}
+  busy=true;$('generate').disabled=true;$('result').style.display='none';$('scriptCard').style.display='none';t0=Date.now();
+  renderStatus({stage:'Upload',progress:3,status:'processing',message:'Movie upload စတင်နေပါတယ်...'});
+  const fd=new FormData();fd.append('movie',selectedFile);fd.append('language',$('language').value);fd.append('style',$('recapStyle').value||STYLE_DEFAULT);fd.append('voice',voiceName);fd.append('ttsEngine',$('ttsEngine').value);fd.append('voiceSpeed',$('voiceSpeed').value);fd.append('burn',JSON.stringify(burnPayload()));fd.append('reviewScript',$('reviewChk').checked?'1':'');
+  try{
+    const r=await fetch('/api/one-clip',{method:'POST',body:fd});const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d?.error||'Movie processing မစနိုင်ပါ');
+    jobId=d.jobId;if(!jobId)throw new Error('Job ID မရပါ');store.set(jobId);startPoll();
+  }catch(e){
+    const msg = (e && (e.name === 'TypeError' || /failed to fetch|networkerror|load failed/i.test(String(e.message||''))))
+      ? 'Server နဲ့ ချိတ်ဆက်မရပါ (Failed to fetch)။ Hosting server ရပ်သွားခြင်း၊ deploy မအောင်မြင်ခြင်း၊ သို့မဟုတ် upload request ကို hosting က ဖြတ်တောက်ခြင်း ဖြစ်နိုင်ပါတယ်။ Hosting Logs နဲ့ /health ကို စစ်ပါ။'
+      : (e.message || 'Movie processing မစနိုင်ပါ');
+    showErr(msg);stop()
+  }
+};
+$('renderBtn').onclick=async()=>{
+  if(!jobId)return;
+  const items=[...$('scriptList').querySelectorAll('textarea')].map(t=>({index:scenes[Number(t.dataset.i)].index,narration:t.value.trim()}));
+  if(items.some(x=>!x.narration)){showErr('Scene တစ်ခုမှာ စာမရှိပါ');return}
+  $('renderBtn').disabled=true;busy=true;$('generate').disabled=true;$('result').style.display='none';t0=Date.now();
+  renderStatus({stage:'Voice',progress:63,status:'processing',message:'Script အတည်ပြုပြီး၊ အသံထုတ်ပါမယ်...'});
+  $('progressCard').scrollIntoView({behavior:'smooth',block:'start'});
+  try{
+    const r=await fetch('/api/render/'+encodeURIComponent(jobId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenes:items,style:$('recapStyle').value||STYLE_DEFAULT,voice:voiceName,ttsEngine:$('ttsEngine').value,voiceSpeed:$('voiceSpeed').value,burn:burnPayload()})});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d?.error||'Render မစနိုင်ပါ');startPoll();
+  }catch(e){
+    const msg = (e && (e.name === 'TypeError' || /failed to fetch|networkerror|load failed/i.test(String(e.message||''))))
+      ? 'Render API နဲ့ ချိတ်ဆက်မရပါ။ Hosting server နဲ့ Logs ကို စစ်ပါ။'
+      : (e.message || 'Render မစနိုင်ပါ');
+    showErr(msg);stop()
+  }
+};
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+  document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cs=getComputedStyle(document.documentElement),cols=['--a1','--a2','--a3'].map(v=>cs.getPropertyValue(v).trim()).concat(['#ffffff','#fbbf24','#34d399']);
+  const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*6|0]}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<170)requestAnimationFrame(step);else c.remove()})();
+}
+const root=document.documentElement;
+function setTheme(t){root.setAttribute('data-theme',t);$('themeBtn').dataset.t=t;try{localStorage.setItem('ynt_theme',t)}catch{}}
+(function(){let t=null;try{t=localStorage.getItem('ynt_theme')}catch{}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(t)})();
+$('themeBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+window.addEventListener('beforeunload',e=>{if(busy&&selectedFile){e.preventDefault();e.returnValue=''}});
+(async function resume(){
+  const saved=store.get();if(!saved)return;
+  try{
+    const r=await fetch('/api/status/'+encodeURIComponent(saved),{cache:'no-store'});
+    if(!r.ok){store.set(null);return}
+    const d=await r.json();jobId=saved;t0=Date.now();renderStatus(d);
+    if(d.status==='processing')startPoll();
+    else if(d.status==='script_ready')await loadScript();
+    else if(d.status==='completed')showResult(d);
+  }catch{}
+})();
+
+/* ---------- new UI helpers (chips ↔ hidden selects, sidebar highlight) ---------- */
+function chipGroup(groupId,selectId){
+  const g=$(groupId),sel=$(selectId);
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    sel.value=b.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));
+    g.querySelectorAll('.chip').forEach(c=>{const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-checked',on)});
+  });
+}
+chipGroup('styleChips','recapStyle');chipGroup('ratioChips','outputRatio');
+(function(){
+  const links=[...document.querySelectorAll('#nav a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.remove('on'));map.get(en.target.id)?.classList.add('on')}})},{rootMargin:'-30% 0px -60% 0px'});
+  map.forEach((_,id)=>{const el=document.getElementById(id);el&&io.observe(el)});
+})();
+
+
+/* ---------- voice speed chip ---------- */
+chipGroup('speedChips','voiceSpeed');
+
+/* ---------- Thumbnail Studio ---------- */
+(function(){
+  const cv=$('thumbCv'),cx=cv.getContext('2d'),tv=$('thumbVideo');
+  const FONTS={
+    noto:{n:'Noto Sans Myanmar',w:800,l:'Noto Sans',d:'မြန်မာ Aa'},
+    serif:{n:'Noto Serif Myanmar',w:800,l:'Noto Serif · ဂန္ထဝင်',d:'မြန်မာ Aa'},
+    padauk:{n:'Padauk',w:700,l:'Padauk · ရိုးရှင်း',d:'မြန်မာ Aa'},
+    anton:{n:'Anton',w:700,l:'Anton · English',d:'BIG TITLE'},
+    bebas:{n:'Bebas Neue',w:700,l:'Bebas · English',d:'BIG TITLE'},
+    bangers:{n:'Bangers',w:700,l:'Bangers · Comic',d:'POW! မြန်မာ'},
+    marker:{n:'Permanent Marker',w:700,l:'Marker · လက်ရေး',d:'Marker မြန်မာ'},
+    pacifico:{n:'Pacifico',w:700,l:'Pacifico · Script',d:'Script မြန်မာ'}
+  };
+  // colours: [fill top, fill bottom, stroke, glow/banner]
+  const STYLES={
+    gold:{l:'🟡 Gold',c:['#fff4b0','#ff8a00','#000000','#ffb300']},
+    fire:{l:'🔥 Fire',c:['#fff1a8','#ff3b00','#3a0500','#ff6a00']},
+    ice:{l:'🧊 Ice',c:['#ffffff','#38bdf8','#04283f','#22d3ee']},
+    neon:{l:'💜 Neon',c:['#ffffff','#ffffff','#d62bc4','#d62bc4']},
+    comic:{l:'💥 Comic',c:['#ffe600','#ff9d00','#000000','#ffffff']},
+    d3:{l:'🧱 3D',c:['#ffffff','#ffd0f4','#7a1fd1','#000000']},
+    outline:{l:'⭕ Outline',c:['#ffffff','#ffffff','#ffffff','#00e5ff']},
+    glitch:{l:'📺 Glitch',c:['#ffffff','#ffffff','#00f0ff','#ff2a6d']},
+    red:{l:'🟥 Red Banner',c:['#ffffff','#ffffff','#000000','#e11d1d']},
+    clean:{l:'⚪ Clean',c:['#ffffff','#ffffff','#000000','#000000']}
+  };
+  const PALS=[
+    ['Gold',['#fff4b0','#ff8a00','#000000','#ffb300']],['Fire',['#fff1a8','#ff3b00','#3a0500','#ff6a00']],
+    ['Ice',['#ffffff','#38bdf8','#04283f','#22d3ee']],['Pink',['#ffffff','#ff5ec4','#4a0a3a','#ff2ea6']],
+    ['Purple',['#ffffff','#b86bff','#25085a','#8b08f2']],['Lime',['#faffb0','#34d399','#022c22','#a3e635']],
+    ['Neon Cyan',['#ffffff','#ffffff','#00e5ff','#00e5ff']],['Red',['#ffffff','#ff4d4d','#3b0000','#ff1a1a']],
+    ['Orange',['#ffffff','#ff9100','#2b1300','#ff7a00']],['Mint',['#ecfeff','#5eead4','#042f2e','#2dd4bf']],
+    ['White',['#ffffff','#ffffff','#000000','#000000']],['Yellow Banner',['#111111','#111111','#ffe600','#ffe600']],
+    ['Rainbow',['#ff4d4d','#7c5cff','#000000','#ffffff'],1]
+  ];
+  const NEED={single:1,split:2,blend:2,triple:3,trio:3},DEF={1:'single',2:'split',3:'triple'};
+  const S={frames:[],picks:[],sel:[],layout:'single',font:'noto',style:'gold',col:STYLES.gold.c.slice(),rainbow:false,
+    pos:'bottom',ratio:'16:9',mood:'cinematic',cropT:0,cropB:0,erase:{on:false,mode:'blur',str:14,rects:[],drag:null},B:{style:'gradient',stops:['#ff4d4d','#ff9d00','#ffe600','#34d399','#22d3ee','#6366f1','#d946ef'],w:2.4},ai:[],aiOn:-1,titleEdited:false,token:0,busy:false,aiBusy:false};
+  const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#8b5cf6';
+  const setHint=t=>{$('thumbHint').textContent=t};
+  const setMsg=(id,t,err)=>{const e=$(id);e.textContent=t||'';e.classList.toggle('err',!!err);e.classList.toggle('ok',!err)};
+
+  /* ---------- generic chip groups ---------- */
+  function group(id,set){
+    $(id).addEventListener('click',e=>{
+      const b=e.target.closest('.chip');if(!b||b.disabled)return;
+      mark(id,b.dataset.v);set(b.dataset.v);
+    });
+  }
+  function mark(id,v){$(id).querySelectorAll('.chip').forEach(c=>{const on=c.dataset.v===v;c.classList.toggle('on',on);c.setAttribute('aria-checked',on)})}
+
+  /* ---------- fonts / styles / palettes UI ---------- */
+  $('thumbFont').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button type="button" class="chip${k===S.font?' on':''}" role="radio" aria-checked="${k===S.font}" data-v="${k}"><b style="font-family:'${f.n}','Noto Sans Myanmar',sans-serif">${f.d}</b><span>${f.l}</span></button>`).join('');
+  $('thumbStyle').innerHTML=Object.entries(STYLES).map(([k,s])=>`<button type="button" class="chip${k===S.style?' on':''}" role="radio" aria-checked="${k===S.style}" data-v="${k}">${s.l}</button>`).join('');
+  $('thumbPal').innerHTML=PALS.map((p,i)=>{
+    const c=p[1],bg=p[2]?'linear-gradient(90deg,#ff4d4d,#ffb300,#facc15,#34d399,#22d3ee,#6366f1,#d946ef)':`linear-gradient(160deg,${c[0]},${c[1]})`;
+    return `<button type="button" data-i="${i}" style="--g:${bg}" title="${p[0]}" aria-label="${p[0]}"></button>`;
+  }).join('');
+  const colIds=['cFill1','cFill2','cStroke','cGlow'];
+  const syncCols=()=>colIds.forEach((id,i)=>{$(id).value=S.col[i]});
+  function clearPal(){$('thumbPal').querySelectorAll('button').forEach(b=>b.classList.remove('on'))}
+  function loadFont(k){
+    const f=FONTS[k];
+    return document.fonts&&document.fonts.load?Promise.all([document.fonts.load(`${f.w} 48px "${f.n}"`,'Aa မြန်မာ'),document.fonts.load('800 48px "Noto Sans Myanmar"','မြန်မာ')]).catch(()=>{}):Promise.resolve();
+  }
+  group('thumbFont',v=>{S.font=v;loadFont(v).then(draw);draw()});
+  group('thumbStyle',v=>{S.style=v;S.col=STYLES[v].c.slice();S.rainbow=false;syncCols();clearPal();draw()});
+  $('thumbPal').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const p=PALS[b.dataset.i];S.col=p[1].slice();S.rainbow=!!p[2];syncCols();clearPal();b.classList.add('on');draw();
+  });
+  colIds.forEach((id,i)=>$(id).addEventListener('input',()=>{S.col[i]=$(id).value;S.rainbow=false;clearPal();draw()}));
+  group('thumbPos',v=>{S.pos=v;draw()});
+  group('thumbMood',v=>{S.mood=v});
+  group('thumbRatio',v=>{S.ratio=v;S.erase.rects=[];renderEraseList();cv.width=v==='9:16'?1080:1920;cv.height=v==='9:16'?1920:1080;cv.classList.toggle('tall',v==='9:16');
+    document.querySelectorAll('.pickCard img,#thumbAll img').forEach(i=>i.style.aspectRatio='');draw()});
+  group('thumbLayout',v=>{S.layout=v;draw()});
+  ['thumbTitle','thumbSub','thumbPop'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='thumbTitle'){S.titleEdited=true;markChips()}draw()}));
+  $('thumbZoom').addEventListener('input',()=>{$('thumbZoomV').textContent=$('thumbZoom').value+'%';draw()});
+  $('thumbSize').addEventListener('input',()=>{$('thumbSizeV').textContent=$('thumbSize').value+'%';draw()});
+
+  /* ---------- border UI ---------- */
+  const BPALS=[['Rainbow',['#ff4d4d','#ff9d00','#ffe600','#34d399','#22d3ee','#6366f1','#d946ef']],['Sunset',['#ff9a3c','#ff3d77','#8b2bff']],
+    ['Aurora',['#22d3ee','#34d399','#a3e635']],['Gold',['#fff4b0','#ffb300','#b8860b','#ffe27a']],['Neon',['#ff2ea6','#00e5ff']],
+    ['Fire',['#fff1a8','#ff6a00','#e11d1d']],['Ice',['#ffffff','#38bdf8','#6366f1']],['Candy',['#ff6ec7','#ffd166','#6ee7ff']],
+    ['White',['#ffffff']],['Black',['#000000']],['Red',['#ff1a1a']],['Purple',['#8b08f2']]];
+  $('thumbBPal').innerHTML=BPALS.map((p,i)=>`<button type="button" data-i="${i}" class="${i===0?'on':''}" style="--g:linear-gradient(135deg,${p[1].length>1?p[1].join(','):p[1][0]+','+p[1][0]})" title="${p[0]}" aria-label="${p[0]}"></button>`).join('');
+  $('thumbBPal').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    S.B.stops=BPALS[b.dataset.i][1].slice();
+    if(S.B.style==='none'){S.B.style='gradient';mark('thumbBStyle','gradient')}
+    $('thumbBPal').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    $('bColA').value=S.B.stops[0];$('bColB').value=S.B.stops[S.B.stops.length-1];draw();
+  });
+  ['bColA','bColB'].forEach(id=>$(id).addEventListener('input',()=>{
+    S.B.stops=[$('bColA').value,$('bColB').value];$('thumbBPal').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    if(S.B.style==='none'){S.B.style='gradient';mark('thumbBStyle','gradient')}draw();
+  }));
+  group('thumbBStyle',v=>{S.B.style=v;draw()});
+  $('thumbBW').addEventListener('input',()=>{S.B.w=Number($('thumbBW').value)/10;$('thumbBWV').textContent=S.B.w.toFixed(1)+'%';draw()});
+
+  /* ---------- erase original text ---------- */
+  function renderEraseList(){
+    const E=S.erase;
+    $('eraseList').innerHTML=E.rects.map((r,i)=>`<button type="button" data-i="${i}">🧽 နေရာ ${i+1} ✕</button>`).join('')+(E.rects.length>1?'<button type="button" data-i="all">အကုန်ရှင်း</button>':'');
+  }
+  $('eraseList').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.i==='all')S.erase.rects=[];else S.erase.rects.splice(+b.dataset.i,1);
+    renderEraseList();draw();
+  });
+  group('eraseMode',v=>{S.erase.mode=v;$('eraseStr').disabled=v==='bar';draw()});
+  $('eraseStr').addEventListener('input',()=>{S.erase.str=Number($('eraseStr').value);$('eraseStrV').textContent=$('eraseStr').value;draw()});
+  $('eraseToggle').onclick=()=>{
+    const E=S.erase;E.on=!E.on;
+    $('eraseToggle').textContent=E.on?'✅ ဆွဲနေတယ် — ပုံပေါ်မှာ ဆွဲပါ (ပြီးရင် နှိပ်ပါ)':'✏️ ဘောက်စ် ဆွဲမယ်';
+    $('eraseToggle').classList.toggle('pri',E.on);cv.style.cursor=E.on?'crosshair':'';cv.style.touchAction=E.on?'none':'';
+  };
+  $('eraseBottom').onclick=()=>{S.erase.rects.push({x:.03,y:.77,w:.94,h:.17});renderEraseList();draw()};
+  const pt=e=>{const r=cv.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}};
+  cv.addEventListener('pointerdown',e=>{if(!S.erase.on)return;const p=pt(e);S.erase.drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{const d=S.erase.drag;if(!d)return;const p=pt(e);d.x1=p.x;d.y1=p.y;draw()});
+  const endDrag=()=>{
+    const d=S.erase.drag;if(!d)return;S.erase.drag=null;
+    const r={x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)};
+    if(r.w>.02&&r.h>.01){S.erase.rects.push(r);renderEraseList()}
+    draw();
+  };
+  cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+  $('thumbCropT').addEventListener('input',()=>{S.cropT=Number($('thumbCropT').value);if(S.cropT+S.cropB>50){S.cropB=50-S.cropT}$('thumbCropTV').textContent=S.cropT+'%';draw()});
+  $('thumbCropB').addEventListener('input',()=>{S.cropB=Number($('thumbCropB').value);if(S.cropT+S.cropB>50){S.cropT=50-S.cropB}$('thumbCropBV').textContent=S.cropB+'%';draw()});
+
+  /* ---------- title suggestion chips ---------- */
+  function chips(box,list,target,flag){
+    $(box).innerHTML=list.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+    $(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(target).value=b.dataset.t;if(flag)S.titleEdited=true;markChips();draw()};
+    markChips();
+  }
+  function markChips(){
+    [['thumbTitles','thumbTitle'],['thumbSubs','thumbSub']].forEach(([b,t])=>$(b).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t===$(t).value.trim())));
+  }
+
+  /* ---------- frame extraction ---------- */
+  const N=14;
+  function seek(t){
+    return new Promise(r=>{
+      const done=()=>{tv.removeEventListener('seeked',done);clearTimeout(to);r()};
+      const to=setTimeout(done,6000);tv.addEventListener('seeked',done);
+      tv.currentTime=Math.max(.05,Math.min(t,(tv.duration||t)-.05));
+    });
+  }
+  function scoreOf(c){
+    const w=64,h=Math.max(8,Math.round(64*c.height/c.width)),t=document.createElement('canvas');t.width=w;t.height=h;
+    const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0,w,h);
+    const d=g.getImageData(0,0,w,h).data,L=new Float32Array(w*h);let sum=0,sat=0;
+    for(let i=0;i<w*h;i++){const r=d[i*4],gg=d[i*4+1],b=d[i*4+2];L[i]=.299*r+.587*gg+.114*b;sum+=L[i];sat+=Math.max(r,gg,b)-Math.min(r,gg,b)}
+    const mean=sum/(w*h);let grad=0;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;grad+=Math.abs(4*L[i]-L[i-1]-L[i+1]-L[i-w]-L[i+w])}
+    let s=(grad/(w*h))*(1+sat/(w*h)/90);
+    if(mean<30)s*=.15;else if(mean<55)s*=.6;if(mean>225)s*=.35;
+    return s;
+  }
+  function shrink(c,max,q){
+    const k=Math.min(1,max/Math.max(c.width,c.height)),t=document.createElement('canvas');t.width=Math.round(c.width*k);t.height=Math.round(c.height*k);
+    t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',q);
+  }
+  function localPicks(){
+    const order=S.frames.map((f,i)=>i).sort((a,b)=>S.frames[b].score-S.frames[a].score),out=[];
+    for(const i of order){if(out.every(o=>Math.abs(o.i-i)>=2))out.push({i,label:'',reason:''});if(out.length===3)break}
+    for(const i of order){if(out.length>=3)break;if(!out.some(o=>o.i===i))out.push({i,label:'',reason:''})}
+    return out;
+  }
+  function sharpen(c,amt){
+    const w=c.width,h=c.height,g=c.getContext('2d'),im=g.getImageData(0,0,w,h),s=im.data,o=new Uint8ClampedArray(s);
+    for(let y=1;y<h-1;y++){
+      for(let x=1;x<w-1;x++){
+        const i=(y*w+x)*4;
+        for(let k=0;k<3;k++){
+          const v=s[i+k],n=s[i-4+k]+s[i+4+k]+s[i-w*4+k]+s[i+w*4+k];
+          o[i+k]=v+amt*(4*v-n);
+        }
+      }
+    }
+    im.data.set(o);g.putImageData(im,0,0);
+  }
+  function grab(){
+    const vw=tv.videoWidth,vh=tv.videoHeight,sc=Math.min(1,1920/Math.max(vw,vh)),c=document.createElement('canvas');
+    c.width=Math.round(vw*sc);c.height=Math.round(vh*sc);
+    const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(tv,0,0,c.width,c.height);
+    return c;
+  }
+  async function extract(tok){
+    S.frames=[];S.picks=[];S.sel=[];renderPicks(true);
+    const d=tv.duration||1;
+    for(let k=0;k<N;k++){
+      if(tok!==S.token)return false;
+      setHint(`🎞️ Movie ထဲက အကြည်ဆုံး frame တွေ ရှာနေပါတယ်... ${k+1}/${N}`);
+      const t0=d*(.04+.92*k/(N-1));
+      let best=null,bs=-1;
+      // look at 3 moments close together and keep the sharpest one (avoids motion blur)
+      for(const off of [0,.12,-.12]){
+        if(tok!==S.token)return false;
+        await seek(t0+off);
+        if(!tv.videoWidth||!tv.videoHeight)continue;
+        const c=grab(),s=scoreOf(c);
+        if(s>bs){bs=s;best=c}
+      }
+      if(!best)continue;
+      sharpen(best,.45);
+      S.frames.push({t:t0,cv:best,score:bs,thumb:shrink(best,420,.72),label:'',reason:''});
+    }
+    return tok===S.token&&S.frames.length>0;
+  }
+
+  /* ---------- picks UI ---------- */
+  function toggleSel(i){
+    const at=S.sel.indexOf(i),old=S.sel.length;
+    if(at>=0){if(S.sel.length===1)return;S.sel.splice(at,1)}
+    else{S.sel.push(i);if(S.sel.length>3)S.sel.shift()}
+    const n=S.sel.length;
+    if(n>old||NEED[S.layout]>n){S.layout=DEF[n];mark('thumbLayout',S.layout)}
+    refreshSel();draw();
+  }
+  function renderPicks(loading){
+    const box=$('thumbPicks');
+    if(loading){box.innerHTML=[0,1,2].map(()=>'<div class="pickCard skel"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><div class="pc"><b>…</b><span>&nbsp;</span></div></div>').join('');return}
+    box.innerHTML=S.picks.map((p,k)=>{
+      const f=S.frames[p.i];
+      return `<button type="button" class="pickCard" data-i="${p.i}"><img alt="" src="${f.thumb}"><span class="rank">${k===0?'⭐ အကောင်းဆုံး':'ရွေးချယ်ချက် '+(k+1)}</span><span class="no"></span><div class="pc"><b>${esc(p.label||('Frame '+(p.i+1)))}</b><span>${esc(p.reason||('⏱ '+mmss(f.t)))}</span></div></button>`;
+    }).join('');
+    box.querySelectorAll('.pickCard').forEach(b=>b.onclick=()=>toggleSel(+b.dataset.i));
+    $('thumbAll').innerHTML=S.frames.map((f,i)=>`<button type="button" data-i="${i}" title="${mmss(f.t)}"><img alt="" src="${f.thumb}"><i></i></button>`).join('');
+    $('thumbAll').querySelectorAll('button').forEach(b=>b.onclick=()=>toggleSel(+b.dataset.i));
+    refreshSel();
+  }
+  function refreshSel(){
+    document.querySelectorAll('.pickCard[data-i],#thumbAll button').forEach(b=>{
+      const at=S.sel.indexOf(+b.dataset.i);b.classList.toggle('on',at>=0);
+      const n=b.querySelector('.no,i');if(n)n.textContent=at>=0?at+1:'';
+    });
+    $('thumbLayout').querySelectorAll('.chip').forEach(c=>{c.disabled=NEED[c.dataset.v]>S.sel.length});
+    mark('thumbLayout',S.layout);
+    $('thumbSelInfo').textContent=S.sel.length>1?`· ပုံ ${S.sel.length} ပုံ ပေါင်းထားတယ်`:'· ပုံ ၁ ပုံ (အပေါ်က ပုံတွေကို နှိပ်ရင် ပေါင်းလို့ရ)';
+  }
+
+  /* ---------- drawing ---------- */
+  let cropOn=true;
+  function cover(c,src,x,y,w,h,z){
+    const W0=src.width||src.naturalWidth,Hf=src.height||src.naturalHeight;if(!W0||!Hf)return;
+    const ct=cropOn?S.cropT/100:0,cb=cropOn?S.cropB/100:0,H0=Hf*(1-ct-cb),oy=Hf*ct;
+    const sr=W0/H0,r=w/h;let sw,sh;
+    if(sr>r){sh=H0/z;sw=sh*r}else{sw=W0/z;sh=sw/r}
+    c.drawImage(src,(W0-sw)/2,oy+(H0-sh)*.4,sw,sh,x,y,w,h);
+  }
+  const poly=(c,p)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()};
+  function composeFrames(c,W,H){
+    cropOn=true;
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    c.fillStyle='#000';c.fillRect(0,0,W,H);
+    const F=S.sel.map(i=>S.frames[i]&&S.frames[i].cv).filter(Boolean);
+    if(!F.length){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,cssv('--a1'));g.addColorStop(1,cssv('--a2'));c.fillStyle=g;c.fillRect(0,0,W,H);return}
+    const A=F[0],B=F[1]||A,C=F[2]||A,z=Number($('thumbZoom').value)/100,wide=W>=H,L=F.length<NEED[S.layout]?'single':S.layout;
+    c.save();c.filter=$('thumbPop').checked?'saturate(1.35) contrast(1.12) brightness(1.06)':'none';
+    const clipCover=(p,img,x,y,w,h)=>{c.save();poly(c,p);c.clip();cover(c,img,x,y,w,h,z);c.restore()};
+    const lines=[];
+    if(L==='single')cover(c,A,0,0,W,H,z);
+    else if(L==='split'){
+      if(wide){clipCover([[0,0],[W*.56,0],[W*.44,H],[0,H]],A,0,0,W*.56,H);clipCover([[W*.56,0],[W,0],[W,H],[W*.44,H]],B,W*.44,0,W*.56,H);lines.push([W*.56,0,W*.44,H])}
+      else{clipCover([[0,0],[W,0],[W,H*.46],[0,H*.54]],A,0,0,W,H*.54);clipCover([[0,H*.54],[W,H*.46],[W,H],[0,H]],B,0,H*.46,W,H*.54);lines.push([0,H*.54,W,H*.46])}
+    }else if(L==='blend'){
+      const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');
+      if(wide){cover(c,A,0,0,W*.62,H,z);cover(g,B,W*.38,0,W*.62,H,z);const m=g.createLinearGradient(W*.38,0,W*.64,0);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'#000');g.globalCompositeOperation='destination-in';g.fillStyle=m;g.fillRect(0,0,W,H)}
+      else{cover(c,A,0,0,W,H*.62,z);cover(g,B,0,H*.38,W,H*.62,z);const m=g.createLinearGradient(0,H*.38,0,H*.64);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'#000');g.globalCompositeOperation='destination-in';g.fillStyle=m;g.fillRect(0,0,W,H)}
+      c.filter='none';c.drawImage(t,0,0);
+    }else if(L==='triple'){
+      if(wide){cover(c,A,0,0,W*.6,H,z);cover(c,B,W*.6,0,W*.4,H/2,z);cover(c,C,W*.6,H/2,W*.4,H/2,z);lines.push([W*.6,0,W*.6,H],[W*.6,H/2,W,H/2])}
+      else{cover(c,A,0,0,W,H*.58,z);cover(c,B,0,H*.58,W/2,H*.42,z);cover(c,C,W/2,H*.58,W/2,H*.42,z);lines.push([0,H*.58,W,H*.58],[W/2,H*.58,W/2,H])}
+    }else if(L==='trio'){
+      if(wide){const s=W*.05,a=W/3,b=2*W/3;
+        clipCover([[0,0],[a+s,0],[a-s,H],[0,H]],A,0,0,a+s,H);
+        clipCover([[a+s,0],[b+s,0],[b-s,H],[a-s,H]],B,a-s,0,a+2*s,H);
+        clipCover([[b+s,0],[W,0],[W,H],[b-s,H]],C,b-s,0,a+s,H);
+        lines.push([a+s,0,a-s,H],[b+s,0,b-s,H]);
+      }else{const s=H*.035,a=H/3,b=2*H/3;
+        clipCover([[0,0],[W,0],[W,a-s],[0,a+s]],A,0,0,W,a+s);
+        clipCover([[0,a+s],[W,a-s],[W,b-s],[0,b+s]],B,0,a-s,W,a+2*s);
+        clipCover([[0,b+s],[W,b-s],[W,H],[0,H]],C,0,b-s,W,a+s);
+        lines.push([0,a+s,W,a-s],[0,b+s,W,b-s]);
+      }
+    }
+    c.restore();
+    lines.forEach(l=>{c.save();c.strokeStyle='#fff';c.lineWidth=Math.max(3,W*.004);c.shadowColor=cssv('--a1');c.shadowBlur=W*.02;c.beginPath();c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();c.restore()});
+  }
+  function drawBg(c,W,H,allowAi){
+    if(allowAi&&S.aiOn>=0&&S.ai[S.aiOn]){c.fillStyle='#000';c.fillRect(0,0,W,H);cropOn=false;cover(c,S.ai[S.aiOn].img,0,0,W,H,1)}
+    else composeFrames(c,W,H);
+  }
+  const stack=()=>`"${FONTS[S.font].n}","Noto Sans Myanmar","Padauk",sans-serif`;
+  function wrap(text,font,maxW){
+    cx.font=font;const out=[];
+    for(const para of String(text).split(/\n/)){
+      const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('my',{granularity:'word'}).segment(para)].map(x=>x.segment):[...para];
+      let line='';
+      for(const w of seg){if(cx.measureText(line+w).width>maxW&&line.trim()){out.push(line.trim());line=w.trimStart()}else line+=w}
+      if(line.trim())out.push(line.trim());
+    }
+    return out;
+  }
+  function fit(text,W,maxH){
+    const mul=Number($('thumbSize').value)/100,fw=FONTS[S.font].w;
+    let size=Math.round(W*(S.ratio==='9:16'?.15:.098)*mul);
+    for(;size>26;size-=4){
+      const font=fw+' '+size+'px '+stack(),ls=wrap(text,font,W*.88);
+      if(ls.length<=4&&ls.length*size*1.32<=maxH)return{size,font,ls};
+    }
+    const font=fw+' 26px '+stack();return{size:26,font,ls:wrap(text,font,W*.88)};
+  }
+  function fillStyleFor(x,cy,lh,w){
+    const [c1,c2]=S.col;
+    if(S.rainbow){const g=cx.createLinearGradient(x-w/2,0,x+w/2,0);['#ff4d4d','#ff9d00','#ffe600','#34d399','#22d3ee','#6366f1','#d946ef'].forEach((h,i,a)=>g.addColorStop(i/(a.length-1),h));return g}
+    const g=cx.createLinearGradient(0,cy-lh/2,0,cy+lh/2);g.addColorStop(.1,c1);g.addColorStop(.9,c2);return g;
+  }
+  function drawLine(ln,x,cy,f,lh){
+    const [c1,c2,st,gl]=S.col,sz=f.size,w=cx.measureText(ln).width,fill=()=>fillStyleFor(x,cy,lh,w);
+    cx.font=f.font;cx.lineJoin='round';cx.miterLimit=2;
+    switch(S.style){
+      case 'red':{const bw=w+sz*.7;cx.fillStyle=gl;cx.fillRect(x-bw/2,cy-lh*.46,bw,lh*.92);cx.fillStyle=S.rainbow?fill():c1;cx.fillText(ln,x,cy);break}
+      case 'gold':case 'comic':{
+        if(S.style==='comic'){cx.lineWidth=sz*.3;cx.strokeStyle=gl;cx.strokeText(ln,x,cy)}
+        cx.lineWidth=sz*(S.style==='comic'?.16:.16);cx.strokeStyle=st;cx.strokeText(ln,x,cy);
+        cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=sz*.1;cx.shadowOffsetY=sz*.04;cx.fillStyle=fill();cx.fillText(ln,x,cy);break}
+      case 'fire':case 'ice':{
+        cx.shadowColor=gl;cx.shadowBlur=sz*.5;cx.lineWidth=sz*.14;cx.strokeStyle=st;cx.strokeText(ln,x,cy);cx.shadowBlur=0;cx.fillStyle=fill();cx.fillText(ln,x,cy);break}
+      case 'neon':{
+        cx.shadowColor=gl;cx.shadowBlur=sz*.55;cx.lineWidth=sz*.05;cx.strokeStyle=st;cx.strokeText(ln,x,cy);cx.strokeText(ln,x,cy);cx.shadowBlur=sz*.2;cx.fillStyle=S.rainbow?fill():c1;cx.fillText(ln,x,cy);cx.shadowBlur=0;cx.fillText(ln,x,cy);break}
+      case 'd3':{
+        const dp=Math.max(4,Math.round(sz*.1));cx.fillStyle=gl;cx.strokeStyle=gl;cx.lineWidth=sz*.08;
+        for(let i=dp;i>0;i--){cx.strokeStyle=i>dp*.6?gl:st;cx.strokeText(ln,x+i*.7,cy+i);}
+        cx.lineWidth=sz*.07;cx.strokeStyle=st;cx.strokeText(ln,x,cy);cx.fillStyle=fill();cx.fillText(ln,x,cy);break}
+      case 'outline':{
+        cx.shadowColor=gl;cx.shadowBlur=sz*.35;cx.lineWidth=sz*.045;cx.strokeStyle=S.rainbow?fill():c1;cx.strokeText(ln,x,cy);cx.shadowBlur=0;cx.fillStyle='rgba(0,0,0,.28)';cx.fillText(ln,x,cy);cx.strokeText(ln,x,cy);break}
+      case 'glitch':{
+        const o=sz*.045;cx.globalAlpha=.9;cx.fillStyle=st;cx.fillText(ln,x-o,cy);cx.fillStyle=gl;cx.fillText(ln,x+o,cy+o*.3);cx.globalAlpha=1;
+        cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=sz*.1;cx.fillStyle=fill();cx.fillText(ln,x,cy);break}
+      default:{
+        cx.shadowColor='rgba(0,0,0,.75)';cx.shadowBlur=sz*.25;cx.shadowOffsetY=sz*.05;cx.fillStyle=fill();cx.fillText(ln,x,cy);
+      }
+    }
+    cx.shadowBlur=0;cx.shadowOffsetY=0;cx.shadowColor='transparent';
+  }
+  function patch(c,r,W,H){
+    const E=S.erase,x=r.x*W,y=r.y*H,w=r.w*W,h=r.h*H,f=Math.max(6,Math.min(w,h)*.2);
+    const px=Math.max(0,Math.floor(x-f)),py=Math.max(0,Math.floor(y-f)),pw=Math.min(W,Math.ceil(x+w+f))-px,ph=Math.min(H,Math.ceil(y+h+f))-py;
+    if(pw<4||ph<4)return;
+    const t=document.createElement('canvas');t.width=pw;t.height=ph;const g=t.getContext('2d');
+    if(E.mode==='bar'){g.fillStyle='rgba(0,0,0,.88)';g.fillRect(0,0,pw,ph)}
+    else{
+      const d=E.mode==='mosaic'?Math.max(10,E.str*1.1):E.str;
+      const sm=document.createElement('canvas');sm.width=Math.max(2,Math.round(pw/d));sm.height=Math.max(2,Math.round(ph/d));
+      const sg=sm.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(c.canvas,px,py,pw,ph,0,0,sm.width,sm.height);
+      g.imageSmoothingEnabled=E.mode!=='mosaic';g.drawImage(sm,0,0,pw,ph);
+      if(E.mode==='blur'){
+        // rebuild the box from the pixels just above and below it, so even big bold text disappears
+        const s=Math.max(2,Math.round(Math.min(h*.25,32))),ia=y>=s,ib=y+h+s<=H;
+        if((ia||ib)&&w>=2&&h>=2){
+          const fc=document.createElement('canvas');fc.width=Math.max(2,Math.round(w));fc.height=Math.max(2,Math.round(h));const fg=fc.getContext('2d');
+          const above=()=>fg.drawImage(c.canvas,x,y-s,w,s,0,0,fc.width,fc.height),below=()=>fg.drawImage(c.canvas,x,y+h,w,s,0,0,fc.width,fc.height);
+          if(ia&&ib){
+            above();
+            const bc=document.createElement('canvas');bc.width=fc.width;bc.height=fc.height;const bg=bc.getContext('2d');
+            bg.drawImage(c.canvas,x,y+h,w,s,0,0,bc.width,bc.height);
+            const gr=bg.createLinearGradient(0,0,0,bc.height);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');
+            bg.globalCompositeOperation='destination-in';bg.fillStyle=gr;bg.fillRect(0,0,bc.width,bc.height);fg.drawImage(bc,0,0);
+          }else if(ia)above();else below();
+          const sm2=document.createElement('canvas');sm2.width=Math.max(2,Math.round(fc.width/8));sm2.height=Math.max(2,Math.round(fc.height/8));
+          const s2=sm2.getContext('2d');s2.imageSmoothingQuality='high';s2.drawImage(fc,0,0,sm2.width,sm2.height);
+          g.imageSmoothingEnabled=true;g.drawImage(sm2,x-px,y-py,w,h);
+        }
+      }
+    }
+    // soft edge mask (shadow trick works in every browser)
+    const m=document.createElement('canvas');m.width=pw;m.height=ph;const mg=m.getContext('2d');
+    mg.shadowColor='#000';mg.shadowBlur=E.mode==='bar'?4:f*.9;mg.shadowOffsetX=100000;mg.fillStyle='#000';mg.fillRect(x-px-100000,y-py,w,h);
+    g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);
+    c.drawImage(t,px,py);
+  }
+  function drawBorder(){
+    const B=S.B;if(B.style==='none')return;
+    const W=cv.width,H=cv.height,t=Math.max(2,Math.round(Math.min(W,H)*B.w/100));
+    const grad=()=>{const g=cx.createLinearGradient(0,0,W,H),s=B.style==='solid'?[B.stops[0]]:B.stops;s.forEach((c,i)=>g.addColorStop(s.length===1?i:i/(s.length-1),c));if(s.length===1)g.addColorStop(1,s[0]);return g};
+    const rr=(x,y,w,h,r)=>{cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)};
+    cx.save();cx.lineJoin='round';
+    if(B.style==='gradient'||B.style==='solid'){cx.strokeStyle=grad();cx.lineWidth=t;cx.strokeRect(t/2,t/2,W-t,H-t)}
+    else if(B.style==='neon'){const o=t*.9;cx.strokeStyle=B.stops[0];cx.shadowColor=B.stops[Math.min(1,B.stops.length-1)];cx.shadowBlur=t*1.6;cx.lineWidth=Math.max(3,t*.4);rr(o,o,W-2*o,H-2*o,t*.8);cx.stroke();cx.stroke();cx.shadowBlur=0;cx.strokeStyle='#fff';cx.lineWidth=Math.max(1.5,t*.12);rr(o,o,W-2*o,H-2*o,t*.8);cx.stroke()}
+    else if(B.style==='double'){cx.strokeStyle=grad();cx.lineWidth=t;cx.strokeRect(t/2,t/2,W-t,H-t);cx.strokeStyle='#fff';cx.lineWidth=Math.max(2,t*.22);const o=t*1.7;cx.strokeRect(o,o,W-2*o,H-2*o)}
+    else if(B.style==='inner'){const o=t*1.6;cx.strokeStyle=grad();cx.lineWidth=Math.max(3,t*.7);cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=t*.8;rr(o,o,W-2*o,H-2*o,t*2.2);cx.stroke()}
+    cx.restore();
+  }
+  let raf=0;const draw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render)};
+  function render(){
+    const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+    drawBg(cx,W,H,true);
+    S.erase.rects.forEach(r=>patch(cx,r,W,H));
+    const ai=S.aiOn>=0,pos=S.pos,k=ai?.6:1;
+    let sg;
+    if(pos==='middle'){sg=cx.createLinearGradient(0,H*.15,0,H*.85);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(.5,`rgba(0,0,0,${.6*k})`);sg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sg;cx.fillRect(0,0,W,H)}
+    else{const top=pos==='top';sg=cx.createLinearGradient(0,top?0:H,0,top?H*.65:H*.35);sg.addColorStop(0,`rgba(0,0,0,${.82*k})`);sg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sg;cx.fillRect(0,0,W,H)}
+    const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.4)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+    drawBorder();
+
+    const title=$('thumbTitle').value.trim(),sub=$('thumbSub').value.trim();
+    const f=fit(title||' ',W,H*.55),lh=f.size*1.32,subSize=Math.round(f.size*.42),gap=sub?subSize*1.9:0,blockH=f.ls.length*lh+gap;
+    let y=pos==='top'?H*.06:pos==='middle'?(H-blockH)/2:H*.94-blockH;
+    cx.textAlign='center';cx.textBaseline='middle';
+    if(sub){
+      const sf=`700 ${subSize}px ${stack()}`;cx.font=sf;
+      const sw=cx.measureText(sub).width+subSize*1.4,sh=subSize*1.6,banner=S.style==='red';
+      cx.fillStyle=banner?'#fff':S.col[3];cx.beginPath();cx.roundRect?cx.roundRect(W/2-sw/2,y,sw,sh,sh/2):cx.rect(W/2-sw/2,y,sw,sh);cx.fill();
+      const lum=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)};
+      cx.fillStyle=banner?S.col[3]:(lum(S.col[3])>170?'#111':'#fff');cx.fillText(sub,W/2,y+sh/2+1);
+      y+=gap;
+    }
+    f.ls.forEach((ln,i)=>{cx.font=f.font;drawLine(ln,W/2,y+lh*i+lh/2,f,lh)});
+    const dg=S.erase.drag;
+    if(dg){cx.save();cx.setLineDash([14,10]);cx.lineWidth=Math.max(3,W*.004);cx.strokeStyle='#fff';cx.fillStyle='rgba(255,60,90,.25)';
+      const x=Math.min(dg.x0,dg.x1)*W,y=Math.min(dg.y0,dg.y1)*H,w=Math.abs(dg.x1-dg.x0)*W,h=Math.abs(dg.y1-dg.y0)*H;cx.fillRect(x,y,w,h);cx.strokeRect(x,y,w,h);cx.restore()}
+    drawVersions();
+  }
+
+  /* ---------- versions strip (original + AI results) ---------- */
+  function drawVersions(){
+    const box=$('thumbVers'),wide=cv.width>=cv.height;
+    if(!S.frames.length){box.innerHTML='';return}
+    let o=box.querySelector('canvas');
+    if(!o||box.dataset.n!==String(S.ai.length)||box.dataset.r!==S.ratio){
+      box.dataset.n=S.ai.length;box.dataset.r=S.ratio;
+      box.innerHTML=`<button type="button" data-k="-1"><canvas width="${wide?114:36}" height="${wide?64:64}"></canvas><span>ပုံမူရင်း</span></button>`+S.ai.map((a,i)=>`<button type="button" data-k="${i}"><img alt="" src="${a.url}"><span>✨ AI ${i+1}</span></button>`).join('');
+      box.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.aiOn=+b.dataset.k;draw()});
+      o=box.querySelector('canvas');
+    }
+    if(!wide){o.width=36;o.height=64}else{o.width=114;o.height=64}
+    drawBg(o.getContext('2d'),o.width,o.height,false);
+    box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.k===S.aiOn));
+  }
+
+  /* ---------- AI calls ---------- */
+  async function postJson(url,body){
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||d.error){const e=new Error(d.error||('Server error '+r.status));if(d.quota||r.status===429){e.quota=true;try{localStorage.setItem('ynt_thumb_quota',String(Date.now()))}catch{}}throw e}
+    return d;
+  }
+  const quotaHit=()=>{try{return Date.now()-Number(localStorage.getItem('ynt_thumb_quota')||0)<3*3600*1000}catch{return false}};
+  async function analyze(tok){
+    $('thumbAnalyze').disabled=true;setHint('🤖 AI က ဇာတ်ကောင်/အဓိကနေရာတွေ ရွေးနေပါတယ်...');
+    try{
+      const ctx=getStory().t.slice(0,1800);
+      const d=await postJson('/api/thumbnail/analyze',{frames:S.frames.map(f=>shrink(f.cv,512,.72)),context:ctx,titleHint:S.titleEdited?$('thumbTitle').value.trim():''});
+      try{localStorage.removeItem('ynt_thumb_quota')}catch{}
+      if(tok!==S.token)return;
+      const used=new Set(),picks=[];
+      for(const p of d.picks||[]){if(S.frames[p.frame]&&!used.has(p.frame)){used.add(p.frame);picks.push({i:p.frame,label:p.label,reason:p.reason})}}
+      for(const p of localPicks()){if(picks.length>=3)break;if(!used.has(p.i)){used.add(p.i);picks.push(p)}}
+      S.picks=picks.slice(0,3);S.sel=[S.picks[0].i];S.layout='single';mark('thumbLayout','single');
+      renderPicks();
+      if(d.titles?.length){chips('thumbTitles',d.titles,'thumbTitle',true);if(!S.titleEdited){$('thumbTitle').value=d.titles[0];markChips()}}
+      if(d.subtitles?.length)chips('thumbSubs',d.subtitles.slice(0,5),'thumbSub',false);
+      setHint('✅ AI ရွေးပေးပြီးပါပြီ။ ပုံကို နှိပ်ပြီး ရွေးမယ်၊ ၂-၃ ပုံ နှိပ်ရင် ပေါင်းပေးပါမယ်။');
+    }catch(e){
+      if(tok!==S.token)return;
+      setHint(e.quota?'⚠️ Gemini quota ပြည့်နေလို့ AI ကို မခေါ်တော့ဘဲ ပုံအရည်အသွေးကြည့်ပြီး ရွေးထားပါတယ်။ နာရီအနည်းငယ်နေရင် "AI နဲ့ ပြန်ရွေးခိုင်းမယ်" ကို နှိပ်ပါ။':'⚠️ AI မရလို့ ပုံအရည်အသွေးကြည့်ပြီး အလိုအလျောက် ရွေးထားပါတယ်။ '+friendly(e.message).split('\n')[0]);
+    }finally{if(tok===S.token)$('thumbAnalyze').disabled=false;draw()}
+  }
+  function getStory(){
+    const mine=$('thumbStory').value.trim();if(mine)return{t:mine,src:'ရေးထည့်ထားတဲ့ ဇာတ်လမ်းအကျဉ်း'};
+    const sc=(typeof scenes!=='undefined'&&Array.isArray(scenes)?scenes:[]).map(s=>s.narration||s.text||'').filter(Boolean).join(' ');
+    if(sc.trim())return{t:sc.slice(0,6000),src:'Recap script'};
+    const srt=($('srtText')&&$('srtText').value||'').replace(/\d+\r?\n[\d:,\- >]+\r?\n/g,' ').trim();
+    if(srt)return{t:srt.slice(0,6000),src:'စကားပြော SRT'};
+    return{t:'',src:''};
+  }
+  $('thumbTitleGen').onclick=async()=>{
+    const btn=$('thumbTitleGen'),st=getStory(),tok=S.token;
+    if(!st.t&&!S.frames.length){setMsg('thumbTitleMsg','ဇာတ်လမ်းအကျဉ်း ရေးထည့်ပါ၊ ဒါမှမဟုတ် Movie ရွေးပါ။',true);return}
+    btn.disabled=true;btn.textContent='✍️ ရေးနေပါတယ်...';setMsg('thumbTitleMsg','');
+    try{
+      const d=await postJson('/api/thumbnail/titles',{story:st.t,frames:st.t?[]:S.frames.filter((f,i)=>i%2===0).slice(0,7).map(f=>shrink(f.cv,512,.72))});
+      if(tok!==S.token)return;
+      if(d.titles?.length){chips('thumbTitles',d.titles,'thumbTitle',true);$('thumbTitle').value=d.titles[0];S.titleEdited=true;markChips()}
+      if(d.subtitles?.length)chips('thumbSubs',d.subtitles.slice(0,5),'thumbSub',false);
+      setMsg('thumbTitleMsg','✅ '+(st.src?st.src+' ကနေ':'ပုံတွေကနေ')+' ခေါင်းစဉ် '+(d.titles?.length||0)+' ခု ရေးပေးပါပြီ။ နှိပ်ပြီး ရွေးပါ။');
+      draw();
+    }catch(e){setMsg('thumbTitleMsg','❌ '+(e.quota?'Gemini quota ပြည့်နေပါတယ်။ နာရီအနည်းငယ်နေမှ ပြန်စမ်းပါ။':friendly(e.message)),true)}
+    finally{btn.disabled=false;btn.textContent='✍️ ဇာတ်လမ်းနဲ့ လိုက်တဲ့ ခေါင်းစဉ် ရေးပေးမယ်'}
+  };
+  $('thumbAnalyze').onclick=()=>{if(S.frames.length)analyze(S.token)};
+
+  $('thumbAiGen').onclick=async()=>{
+    if(S.aiBusy||!S.frames.length)return;
+    const tok=S.token,btn=$('thumbAiGen');S.aiBusy=true;btn.disabled=true;btn.textContent='✨ AI က ဆွဲနေပါတယ်... (၂၀-၆၀ စက္ကန့်)';setMsg('thumbAiMsg','');
+    try{
+      const W=cv.width,H=cv.height,t=document.createElement('canvas');t.width=W;t.height=H;
+      drawBg(t.getContext('2d'),W,H,false);
+      const d=await postJson('/api/thumbnail/ai',{image:shrink(t,1280,.92),ratio:S.ratio,mood:S.mood,textPos:S.pos,title:$('thumbTitle').value.trim()});
+      if(tok!==S.token)return;
+      const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('AI ပုံ ဖွင့်မရပါ'));img.src=d.image});
+      S.ai.push({url:d.image,img});S.aiOn=S.ai.length-1;
+      setMsg('thumbAiMsg','✅ AI ပုံ ရပါပြီ! ကြိုက်ရင် စာကိုပြင်ပြီး Download လုပ်ပါ၊ မကြိုက်ရင် ထပ်နှိပ်ပါ။');
+    }catch(e){setMsg('thumbAiMsg','❌ '+friendly(e.message),true)}
+    finally{S.aiBusy=false;btn.disabled=!S.frames.length;btn.textContent='✨ AI နဲ့ ပုံလှ ထုတ်မယ်';draw()}
+  };
+
+  /* ---------- movie loaded ---------- */
+  window.onThumbMovie=u=>{
+    const tok=++S.token;
+    S.frames=[];S.picks=[];S.sel=[];S.ai=[];S.aiOn=-1;S.layout='single';S.titleEdited=false;S.erase.rects=[];renderEraseList();
+    mark('thumbLayout','single');
+    ['thumbDl','thumbAnalyze','thumbAiGen','thumbTitleGen'].forEach(id=>$(id).disabled=true);
+    $('thumbTitles').innerHTML='';$('thumbSubs').innerHTML='';setMsg('thumbAiMsg','');
+    setHint('Movie ကို ဖတ်နေပါတယ်...');renderPicks(true);draw();
+    tv.onloadedmetadata=async()=>{
+      const ok=await extract(tok);
+      if(tok!==S.token)return;
+      if(!ok){setHint('❌ Frame မဖတ်နိုင်ပါ။ ဒီ video format ကို browser က မဖွင့်နိုင်ပါ (MP4 နဲ့ ပြန်စမ်းပါ)။');$('thumbPicks').innerHTML='';return}
+      S.picks=localPicks();S.sel=[S.picks[0].i];
+      renderPicks();$('thumbTitleGen').disabled=false;$('thumbDl').disabled=false;$('thumbAiGen').disabled=false;draw();
+      if(quotaHit())setHint('ℹ️ Gemini quota ပြည့်ထားတာ မကြာသေးလို့ AI ကို အလိုအလျောက် မခေါ်ပါဘူး။ ပုံအရည်အသွေးနဲ့ ရွေးထားပါတယ်။ ကြိုက်ရင် "AI နဲ့ ပြန်ရွေးခိုင်းမယ်" ကို နှိပ်ပါ။');
+      else analyze(tok);
+      $('thumbAnalyze').disabled=false;
+    };
+    tv.onerror=()=>{if(tok===S.token){setHint('❌ Video ကို browser က မဖွင့်နိုင်ပါ။');$('thumbPicks').innerHTML=''}};
+    tv.src=u;tv.load();
+  };
+
+  $('thumbDl').onclick=()=>{
+    render();
+    cv.toBlob(b=>{
+      if(!b){$('thumbMsg').textContent='❌ ပုံ မထုတ်နိုင်ပါ';return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='YNT-Thumbnail-'+S.ratio.replace(':','x')+'.png';document.body.appendChild(a);a.click();a.remove();
+      $('thumbMsg').textContent='✅ Download လုပ်ပြီးပါပြီ';setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    },'image/png');
+  };
+  refreshSel();
+  const fontsReady=()=>Promise.all(Object.keys(FONTS).map(loadFont));
+  fontsReady().then(draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+  window.__thumb={S,draw,toggleSel};
+})();
+
+/* ---------- SRT tool ---------- */
+(function(){
+  let file=null,busy=false,timer=null,sid=null;
+  const msg=(t,ok)=>{const m=$('srtToolMsg');m.textContent=t;m.classList.toggle('ok',!!ok)};
+  const pick=f=>{
+    file=f||null;$('srtGo').disabled=!file;
+    $('srtDropTitle').textContent=file?'✅ '+file.name:'Video ကို ဒီမှာရွေးပါ';
+    if(file)msg(`🎥 ${(file.size/1024/1024).toFixed(1)} MB`);
+  };
+  $('srtMovie').onchange=()=>pick($('srtMovie').files?.[0]);
+  const drop=$('srtDrop');
+  ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault()}));
+  drop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files?.[0];if(f)pick(f)});
+  drop.addEventListener('click',e=>{if(e.target.id!=='srtMovie')$('srtMovie').click()});
+  $('srtLang').onchange=()=>{const my=$('srtLang').value==='my';$('srtTr').disabled=my;if(my)$('srtTr').checked=false};
+  const finish=()=>{busy=false;clearTimeout(timer);$('srtGo').disabled=!file};
+  async function poll(){
+    try{
+      const r=await fetch('/api/status/'+encodeURIComponent(sid),{cache:'no-store'});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.error||'Status မဖတ်နိုင်ပါ');
+      $('srtBar').style.width=Math.max(4,j.progress||0)+'%';
+      if(j.status==='failed'){finish();msg('❌ '+(j.error||j.message||'မအောင်မြင်ပါ'));return}
+      if(j.status==='completed'){
+        const t=await fetch('/api/srt/'+encodeURIComponent(sid),{cache:'no-store'});
+        if(!t.ok)throw new Error('SRT မဖတ်နိုင်ပါ');
+        $('srtToolText').value=await t.text();
+        $('srtToolInfo').textContent=(j.output?.srt?.cues||0)+' cues';
+        $('srtToolCopy').disabled=false;
+        const a=$('srtToolDl');a.href='/api/srt/'+encodeURIComponent(sid)+'?download=1';a.style.pointerEvents='';a.style.opacity='';
+        $('srtBar').style.width='100%';finish();msg('✅ SRT ပြီးပါပြီ။ Copy ကူးပါ ဒါမှမဟုတ် Download လုပ်ပါ။',true);return;
+      }
+      msg('⏳ '+(j.message||'လုပ်နေပါတယ်...'));
+      timer=setTimeout(poll,2000);
+    }catch(e){
+      if(++pollFails>8){finish();msg('❌ '+e.message)}else timer=setTimeout(poll,3000);
+    }
+  }
+  let pollFails=0;
+  $('srtGo').onclick=async()=>{
+    if(busy||!file)return;
+    busy=true;pollFails=0;$('srtGo').disabled=true;$('srtProg').style.display='block';$('srtBar').style.width='4%';
+    $('srtToolText').value='';$('srtToolCopy').disabled=true;$('srtToolInfo').textContent='';
+    const a=$('srtToolDl');a.removeAttribute('href');a.style.pointerEvents='none';a.style.opacity='.55';
+    msg('⏳ Video ကို တင်နေပါတယ်...');
+    const fd=new FormData();fd.append('movie',file);fd.append('language',$('srtLang').value);fd.append('translate',$('srtTr').checked?'1':'');
+    try{
+      const r=await fetch('/api/srt-tool',{method:'POST',body:fd});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.error||'မတင်နိုင်ပါ');
+      sid=j.jobId;poll();
+    }catch(e){finish();msg('❌ '+e.message)}
+  };
+  $('srtToolCopy').onclick=async()=>{
+    const t=$('srtToolText').value;if(!t)return;
+    try{await navigator.clipboard.writeText(t)}catch{$('srtToolText').select();document.execCommand('copy')}
+    msg('✅ Copy ကူးပြီးပါပြီ',true);
+  };
+})();
+
+/* ---------- palette switcher ---------- */
+(function(){
+  const pal=$('pal');let cur='violet';
+  try{cur=localStorage.getItem('ynt_pal')||'violet'}catch{}
+  function setPal(p){
+    if(!pal.querySelector('[data-p="'+p+'"]'))p='violet';
+    root.setAttribute('data-pal',p);
+    pal.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+    try{localStorage.setItem('ynt_pal',p)}catch{}
+  }
+  pal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPal(b.dataset.p)});
+  setPal(cur);
+})();
+</script>
+</body></html>
